@@ -307,7 +307,7 @@ function drawHud(){const x=hudC.getContext('2d'),s=hs*dpr;x.setTransform(1,0,0,1
 // ---------- entities (preallocated pool) ----------
 const MAXE=280,E=[];for(let i=0;i<MAXE;i++)E.push({t:0,v2:0,spr:null,x:0,y:0,s:0,c:0,alive:0,fall:0,fx:0,fy:0,mv:0,a:0,b:0,v:0,ph:0,hb:0,rare:0});
 let NE=0;const ORDER=new Int16Array(MAXE);
-const COIN=[1,1,1,2,3,5,5],SIZE=[9,10,17,19,34,64,0];
+const COIN=[1,1,1,2,3,5,5],SIZE=[9,13,21,26,40,72,0];
 function assignSprite(e){const t=e.t;if(t==8){e.spr=SP.tl[e.v2];return;}if(t==7){e.spr=SP.item[e.v2];return;}e.spr=t==0?SP.person[e.v2]:t==1?SP.bin:t==2?SP.bench:t==3?SP.tree:t==4?((e.rot||e.mv==1)?SP.carH[e.v2]:SP.carV[e.v2]):t==5?SP.bus:SP.house[e.v2];}
 // spatial grid (counting sort into typed arrays; no allocation)
 const GC=128,GX=WW/GC,GY=WH/GC,GN=GX*GY,gCount=new Int16Array(GN+1),gStart=new Int16Array(GN+1),gItems=new Int16Array(MAXE),eCell=new Int16Array(MAXE);
@@ -321,7 +321,7 @@ const SNW=[];for(let i=0;i<14;i++)SNW.push({on:0,t:0,x:0,y:0,s:0,vx:0,vy:0});
 const YP=[],CP=[];for(let i=0;i<3;i++)YP.push({on:0,t:0,x:0,y:0,s:0,vx:0,vy:0});for(let i=0;i<5;i++)CP.push({on:0,t:0,x:0,y:0,s:0,vx:0,vy:0});
 function spawn(pool,x,y,s){let best=pool[0];for(let i=0;i<pool.length;i++){if(!pool[i].on){best=pool[i];break;}if(pool[i].t>best.t)best=pool[i];}best.on=1;best.t=0;best.x=x;best.y=y;best.s=s;best.vx=0;best.vy=0;return best;}
 // ---------- level ----------
-const LV=[{tg:58,n:[34,10,8,18,8,0,3],mc:4,par:60,it:[36,5,0,1,12]},{tg:80,n:[30,10,8,18,12,1,6],mc:7,par:80,it:[30,5,0,2,12]},{tg:100,n:[32,10,8,18,14,1,8],mc:8,par:100,it:[32,6,1,2,12]},{tg:122,n:[32,10,8,20,14,2,10],mc:8,par:120,it:[34,6,1,3,14]},{tg:150,n:[34,10,8,20,14,2,12],mc:9,par:140,it:[36,7,2,3,16]}];
+const LV=[{tg:58,n:[16,5,4,8,6,0,3],mc:3,par:50,it:[14,3,0,1,6]},{tg:80,n:[16,5,4,8,7,1,4],mc:4,par:58,it:[14,3,0,1,6]},{tg:100,n:[17,6,4,9,8,1,4],mc:4,par:64,it:[15,3,1,1,7]},{tg:122,n:[18,6,5,9,8,1,5],mc:5,par:70,it:[15,4,1,2,7]},{tg:150,n:[18,6,5,10,8,1,5],mc:5,par:76,it:[16,4,1,2,8]}];
 const HR=[[360,470],[860,970]],VR=[[560,670],[1290,1400]];
 const BLOCKS=[];{const xs=[[0,548],[682,1278],[1412,2048]],ys=[[0,348],[482,848],[982,1280]];for(const a of xs)for(const b of ys)BLOCKS.push([a[0]+16,b[0]+16,a[1]-16,b[1]-16]);}
 const DECO=new Float32Array(120);let ND=0;
@@ -364,6 +364,9 @@ function linkJunctions(){for(const J of JUNCTS){J.arms=[];PATHS.forEach((P,pi)=>
 function juncPhase(J,grp){const ph=((L.t+(J.fx||0))%10+10)%10;if(grp===0)return ph<4?2:ph<5?1:0;return(ph>=5&&ph<9)?2:ph>=9?1:0;}
 function vehRole(t,id){if(t===4||t===5)return'road';if(t!==7)return null;const it=ITEMS[id],tr=it[4],s=it[2],w=it[0];if(tr===3||tr===6)return'road';if(tr===8)return'track';if(tr===15&&w===70)return'track';if(tr===17&&s===36)return'track';if(tr===14&&s===36)return'track';if(tr===10&&s===22)return'track';if(tr===16&&s===22)return'track';if(tr===12&&s===40)return'track';return null;}
 function roamInit(e,r,slow){e.mv=3;e.pi=null;e.rot=0;e.ang=r()*TAU;e.spd=(slow?11:e.s>40?13:e.s>20?20:26)+r()*10;e.wob=r()*TAU;}
+function sizeMul(r,lo,hi){const u=r();if(u<.2)return lo+(hi-lo)*r()*.3;if(u<.55)return lo+(hi-lo)*(.3+r()*.4);return lo+(hi-lo)*(.7+r()*.3);}
+function rangeFor(s){return s>=76?[1,1.14]:s>=56?[1,1.22]:s>=36?[.95,1.42]:s>=16?[.95,1.65]:[.95,1.75];}
+function stampSize(e,r,baseS,h,lo,hi){const sc=sizeMul(r,lo,hi);e.sc=sc;e.s=Math.max(6,Math.round(baseS*sc));if(h)e.hb=(h/2)*sc;return sc;}
 function putOnPath(e,pi,off,ps,v){e.mv=1;e.pi=pi;e.off=off;e.ps=ps;e.v=v;const q=pathAt(PATHS[pi],ps);e.x=q.x+q.nx*off;e.y=q.y+q.ny*off;e.rot=q.ang+(v<0?Math.PI:0);}
 function nudgeHoleOffRoad(){const need=(hole_.r||30)+48;if(!onRoad(hole_.x,hole_.y,need))return;for(let rad=24;rad<240;rad+=16){for(let a=0;a<16;a++){const x=hole_.x+Math.cos(a*TAU/16)*rad,y=hole_.y+Math.sin(a*TAU/16)*rad;if(x>80&&x<WW-80&&y>80&&y<WH-80&&!onRoad(x,y,need)){hole_.x=x;hole_.y=y;return;}}}}
 const OBS=new Float32Array(MAXE*3);let NOB=0;
@@ -433,7 +436,7 @@ function buildLevel(n,seed){if(!(seed>=0))seed=randSeed();L.seed=seed>>>0;const 
   if(x<w/2+8||x>WW-w/2-8||y<h/2+8||y>WH-h/2-8)continue;
   if(onRoad(x,y,Math.max(w,h)*.45))continue;
   if(free(x-w/2,y-h/2,x+w/2,y+h/2)){boxes.push([x-w/2,y-h/2,x+w/2,y+h/2]);return [x,y];}}return place(w,h);}
- function add(t,x,y,v2,mv){const e=E[NE++];e.t=t;e.x=x;e.y=y;e.v2=v2;e.mv=mv;e.alive=1;e.fall=0;e.c=COIN[t];e.s=SIZE[t];e.hb=0;e.rot=0;e.pi=null;e.ps=0;e.off=0;e.ang=0;e.spd=0;e.rare=0;return e;}
+ function add(t,x,y,v2,mv){const e=E[NE++];e.t=t;e.x=x;e.y=y;e.v2=v2;e.mv=mv;e.alive=1;e.fall=0;e.c=COIN[t];e.s=SIZE[t];e.hb=0;e.rot=0;e.pi=null;e.ps=0;e.off=0;e.ang=0;e.spd=0;e.rare=0;e.sc=1;return e;}
  const tier=t=>{const a=[];ITEMS.forEach((it,i)=>{if(it[4]==t)a.push(i);});return a;};
  if(n<5){
  // traffic lights on the verge at every junction, one per road group, opposite phases
@@ -445,51 +448,54 @@ function buildLevel(n,seed){if(!(seed>=0))seed=randSeed();L.seed=seed>>>0;const 
  // houses: smallest designs for early levels
  const hs2=[];for(let i=0;i<cfg.n[6];i++)hs2.push(Math.min(7,Math.floor(i*(n+4)/cfg.n[6]+ (n>=3?1:0))));shuf(hs2,r);
  const hubs=[];function seedHubs(){for(let i=0;i<5;i++){const q=place(40,40);if(q){hubs.push(q);boxes.pop();}}}seedHubs();
- for(let i=0;i<hs2.length;i++){const d=hs2[i],h=HOUSES[d],p=i<3&&hubs[0]?placeNear(hubs[0][0],hubs[0][1],200,h[0],h[1]):place(h[0],h[1]);if(p){const e=add(6,p[0],p[1],d,0);e.s=Math.round(.48*Math.max(h[0],h[1]));e.hb=h[1]/2;if(i===0)hubs.unshift(p);}}
- for(let tt=2;tt>=0;tt--){const pool=tier(tt);for(let i=0;i<cfg.it[tt];i++){const id=pool[(r()*pool.length)|0],it=ITEMS[id],hub=hubs.length&&(i%3)?hubs[i%hubs.length]:null,p=hub?placeNear(hub[0],hub[1],140+it[2]*2,it[0],it[1]):place(it[0],it[1]);if(p){const e=add(7,p[0],p[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;}}}
- {const fp=tier(9);for(let i=0;i<8;i++){const id=fp[i%2],it=ITEMS[id],p=place(it[0],it[1]);if(p){const e=add(7,p[0],p[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;}}}
- const sz=[0,[16,20],[34,12],[36,40]];
- for(let t=3;t>=1;t--)for(let i=0;i<cfg.n[t];i++){const hub=hubs.length&&(i%2)?hubs[i%hubs.length]:null,p=hub?placeNear(hub[0],hub[1],170,sz[t][0],sz[t][1]):place(sz[t][0],sz[t][1]);if(p)add(t,p[0],p[1],0,0);}
- {const pool=tier(4);for(let i=0;i<cfg.it[4];i++){const id=pool[(i+n)%pool.length],it=ITEMS[id],q=place(it[0],it[1]);if(!q)continue;const e=add(7,q[0],q[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;roamInit(e,r);}}
+ for(let i=0;i<hs2.length;i++){const d=hs2[i],h=HOUSES[d],sc=sizeMul(r,.8,1.38),p=i<3&&hubs[0]?placeNear(hubs[0][0],hubs[0][1],200,h[0]*sc,h[1]*sc):place(h[0]*sc,h[1]*sc);if(p){const e=add(6,p[0],p[1],d,0);e.sc=sc;e.s=Math.round(.52*Math.max(h[0],h[1])*sc);e.hb=h[1]/2*sc;if(i===0)hubs.unshift(p);}}
+ for(let tt=2;tt>=0;tt--){const pool=tier(tt);for(let i=0;i<cfg.it[tt];i++){const id=pool[(r()*pool.length)|0],it=ITEMS[id],rg=rangeFor(it[2]),sc=sizeMul(r,rg[0],rg[1]),hub=hubs.length&&(i%3)?hubs[i%hubs.length]:null,p=hub?placeNear(hub[0],hub[1],140+it[2]*2,it[0]*sc,it[1]*sc):place(it[0]*sc,it[1]*sc);if(p){const e=add(7,p[0],p[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;}}}
+ {const fp=tier(9);for(let i=0;i<4;i++){const id=fp[i%2],it=ITEMS[id],rg=rangeFor(it[2]),sc=sizeMul(r,rg[0],rg[1]),p=place(it[0]*sc,it[1]*sc);if(p){const e=add(7,p[0],p[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;}}}
+ const sz=[0,[22,26],[42,16],[52,58]],trLo=[0,0,.85,.7],trHi=[0,0,1.7,2.05];
+ for(let t=3;t>=1;t--)for(let i=0;i<cfg.n[t];i++){const sc=sizeMul(r,trLo[t],trHi[t]),hub=hubs.length&&(i%2)?hubs[i%hubs.length]:null,p=hub?placeNear(hub[0],hub[1],170,sz[t][0]*sc,sz[t][1]*sc):place(sz[t][0]*sc,sz[t][1]*sc);if(p){const e=add(t,p[0],p[1],0,0);e.sc=sc;e.s=Math.max(6,Math.round(SIZE[t]*sc));}}
+ {const pool=tier(4);for(let i=0;i<cfg.it[4];i++){const id=pool[(i+n)%pool.length],it=ITEMS[id],rg=rangeFor(it[2]),sc=sizeMul(r,rg[0],rg[1]),q=place(it[0]*sc,it[1]*sc);if(!q)continue;const e=add(7,q[0],q[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;roamInit(e,r);}}
  // people wander freely about the park and streets
- for(let i=0;i<cfg.n[0];i++){const hub=hubs.length&&(i%2)?hubs[i%hubs.length]:null,p=hub?placeNear(hub[0],hub[1],160,20,30):place(20,30);if(p){const e=add(0,p[0],p[1],i%5,0);roamInit(e,r);}}
+ for(let i=0;i<cfg.n[0];i++){const sc=sizeMul(r,.92,1.25),hub=hubs.length&&(i%2)?hubs[i%hubs.length]:null,p=hub?placeNear(hub[0],hub[1],160,20*sc,30*sc):place(20*sc,30*sc);if(p){const e=add(0,p[0],p[1],i%5,0);e.sc=sc;e.s=Math.max(6,Math.round(SIZE[0]*sc));roamInit(e,r);}}
  // road vehicles stay on paved roads (lanes, lights, no overlapping); farm machines roam the grass (no dirt tracks in Town)
  const road=[];
- for(let i=0;i<cfg.n[5];i++)road.push(5);for(let i=0;i<cfg.mc;i++)road.push(4);{const mv=tier(3);for(let i=0;i<cfg.it[3];i++)road.push(100+mv[i%mv.length]);const em=tier(6);for(let i=0;i<[1,1,2,2,3][n];i++)road.push(100+em[(i+n)%em.length]);}
- const farm=[];{const fm=tier(8),nf=[2,2,3,3,4][n];for(let i=0;i<nf;i++)farm.push(100+fm[(i+n*2)%fm.length]);}
+ for(let i=0;i<cfg.n[5];i++)road.push(5);for(let i=0;i<cfg.mc;i++)road.push(4);{const mv=tier(3);for(let i=0;i<cfg.it[3];i++)road.push(100+mv[i%mv.length]);const em=tier(6);for(let i=0;i<[1,1,1,2,2][n];i++)road.push(100+em[(i+n)%em.length]);}
+ const farm=[];{const fm=tier(8),nf=[1,1,2,2,2][n];for(let i=0;i<nf;i++)farm.push(100+fm[(i+n*2)%fm.length]);}
  const paved=PATHS.map((P,i)=>i).filter(i=>PATHS[i].kind==='road'&&PATHS[i].len>800&&(PATHS[i].loop||pathThrough(PATHS[i]))),lanes=[];
  paved.forEach(pi=>{lanes.push({pi,off:24,v:72});lanes.push({pi,off:-24,v:-64});});
- road.forEach((t,j)=>{const ld=lanes[j%lanes.length],Pth=PATHS[ld.pi],e=t>=100?add(7,0,0,t-100,1):add(t,0,0,t==4?(j%5):0,1);if(t>=100){const it=ITEMS[t-100];e.s=it[2];e.c=it[3];}
+ road.forEach((t,j)=>{const ld=lanes[j%lanes.length],Pth=PATHS[ld.pi],e=t>=100?add(7,0,0,t-100,1):add(t,0,0,t==4?(j%5):0,1);
+  if(t>=100){const it=ITEMS[t-100],rg=rangeFor(it[2]),sc=sizeMul(r,Math.max(rg[0],.88),Math.min(rg[1],1.4));e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];}
+  else{const lo=t===5?.95:.88,hi=t===5?1.28:1.5,sc=sizeMul(r,lo,hi);e.sc=sc;e.s=Math.max(6,Math.round(SIZE[t]*sc));}
   putOnPath(e,ld.pi,ld.off,(j/Math.max(1,road.length))*Pth.len+r()*30,ld.v);});
- farm.forEach((t,j)=>{const it=ITEMS[t-100],p=place(it[0],it[1]);if(!p)return;const e=add(7,p[0],p[1],t-100,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;roamInit(e,r,1);});
+ farm.forEach((t,j)=>{const it=ITEMS[t-100],rg=rangeFor(it[2]),sc=sizeMul(r,rg[0],rg[1]),p=place(it[0]*sc,it[1]*sc);if(!p)return;const e=add(7,p[0],p[1],t-100,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;roamInit(e,r,1);});
  // parked cars on the verge, away from junctions
  for(let i=0;i<cfg.n[4]-cfg.mc;i++){const Pth=PATHS[i%PATHS.length];let q,off,x,y,ok=0;
   for(let t2=0;t2<30;t2++){const s=80+r()*(Pth.len-160);q=pathAt(Pth,s);if(nearJunc(q.x,q.y,90))continue;off=(i%2?1:-1)*(Pth.w/2-16);x=q.x+q.nx*off;y=q.y+q.ny*off;if(x>20&&x<WW-20&&y>20&&y<WH-20&&free(x-18,y-18,x+18,y+18)){ok=1;break;}}
-  if(!ok)continue;boxes.push([x-18,y-18,x+18,y+18]);const e=add(4,x,y,i%5,0);e.rot=q.ang;}
+  if(!ok)continue;const sc=sizeMul(r,.88,1.45),rad=18*sc;boxes.push([x-rad,y-rad,x+rad,y+rad]);const e=add(4,x,y,i%5,0);e.rot=q.ang;e.sc=sc;e.s=Math.max(6,Math.round(SIZE[4]*sc));}
  }else{
   // Worlds 2–10: the world's ladder, biggest first; walkers wander on clear strips
   const w=worldOf(n),kk=n<20?n%5:4,ids=tier(9+w).sort((a,b)=>ITEMS[b][2]-ITEMS[a][2]),hubs=[];
   for(let i=0;i<5;i++){const q=place(50,50);if(q){hubs.push(q);boxes.pop();}}
   const tracks=PATHS.map((P,i)=>i).filter(i=>PATHS[i].len>400&&(PATHS[i].loop||pathThrough(PATHS[i])));
-  ids.forEach((id,j)=>{const it=ITEMS[id],dense=it[2]<22?1.45:it[2]<50?1.15:1,cnt=j==0?1:Math.max(1,Math.round(it[7]*(.76+.06*kk)*dense)),role=vehRole(7,id);
+  ids.forEach((id,j)=>{const it=ITEMS[id],pack=.44*(it[2]<22?.8:1),cnt=j==0?1:Math.max(1,Math.round(it[7]*pack)),role=vehRole(7,id),rg=rangeFor(it[2]);
    for(let i=0;i<cnt;i++){if(NE>=MAXE-1)return;
+    const sc=sizeMul(r,role?Math.max(rg[0],.88):rg[0],role?Math.min(rg[1],1.4):rg[1]);
     if(role==='track'||role==='road'){const pi=tracks.length?tracks[(i+j)%tracks.length]:-1;
-     if(pi>=0){const e=add(7,0,0,id,1);e.s=it[2];e.c=it[3];e.hb=it[1]/2;putOnPath(e,pi,(i%2?1:-1)*24,(i/Math.max(1,cnt))*PATHS[pi].len+r()*40,(i%2?1:-1)*(36+r()*16));}
-     else{const q=place(it[0],it[1]);if(q){const e=add(7,q[0],q[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;roamInit(e,r,1);}}}
-    else if(it[6]&&it[6][0]==='w'){const hub=hubs.length&&((i+j)%3)?hubs[(i+j)%hubs.length]:null,q=hub?placeNear(hub[0],hub[1],150+it[2]*2,it[0],it[1]):place(it[0],it[1]);if(q){const e=add(7,q[0],q[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;roamInit(e,r);}if(q&&j==0)hubs.unshift(q);}
-    else{const hub=j==0?null:hubs.length&&((i+j)%3)?hubs[(i+j)%hubs.length]:null,q=hub?placeNear(hub[0],hub[1],150+it[2]*2,it[0],it[1]):place(it[0],it[1]);if(q){const e=add(7,q[0],q[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;if(j==0)hubs.unshift(q);}}}});}
+     if(pi>=0){const e=add(7,0,0,id,1);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;putOnPath(e,pi,(i%2?1:-1)*24,(i/Math.max(1,cnt))*PATHS[pi].len+r()*40,(i%2?1:-1)*(36+r()*16));}
+     else{const q=place(it[0]*sc,it[1]*sc);if(q){const e=add(7,q[0],q[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;roamInit(e,r,1);}}}
+    else if(it[6]&&it[6][0]==='w'){const hub=hubs.length&&((i+j)%3)?hubs[(i+j)%hubs.length]:null,q=hub?placeNear(hub[0],hub[1],150+it[2]*2,it[0]*sc,it[1]*sc):place(it[0]*sc,it[1]*sc);if(q){const e=add(7,q[0],q[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;roamInit(e,r);}if(q&&j==0)hubs.unshift(q);}
+    else{const hub=j==0?null:hubs.length&&((i+j)%3)?hubs[(i+j)%hubs.length]:null,q=hub?placeNear(hub[0],hub[1],150+it[2]*2,it[0]*sc,it[1]*sc):place(it[0]*sc,it[1]*sc);if(q){const e=add(7,q[0],q[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;if(j==0)hubs.unshift(q);}}}});}
  ND=0;for(let i=0;i<40;i++){const p=place(30,30);if(p){DECO[ND*3]=p[0];DECO[ND*3+1]=p[1];DECO[ND*3+2]=10+r()*14;ND++;boxes.pop();}}
  // fill leftover empty ground with small and medium swallowables
  {const w=worldOf(n),pool=n<5?tier(0):tier(9+w).filter(id=>ITEMS[id][2]<28);
-  const want=n<5?160+n*12:n<20?200:210;let miss=0;
+  const want=n<5?100+n*5:n<20?112:122;let miss=0;
   for(let k=0;k<400&&NE<want&&NE<MAXE-1&&pool.length;k++){
-   const id=pool[(k*5+n*3)%pool.length],it=ITEMS[id],p=place(it[0],it[1]);
+   const id=pool[(k*5+n*3)%pool.length],it=ITEMS[id],rg=rangeFor(it[2]),sc=sizeMul(r,rg[0],rg[1]),p=place(it[0]*sc,it[1]*sc);
    if(!p){if(++miss>8)break;continue;}miss=0;
-   const e=add(7,p[0],p[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;}}
+   const e=add(7,p[0],p[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;}}
  // occasional rare surprise (counts, swallowable, never the biggest thing)
  L.rares=0;{const nR=r()<.12?2:r()<.55?1:0,own=worldOf(n),rares=ITEMS.map((it,i)=>it[4]==99?i:-1).filter(i=>i>=0);
   const vis=ITEMS.map((it,i)=>it[4]>=10&&it[4]<=18&&it[4]!==9+own&&it[2]<=18&&it[6]!=='w'?i:-1).filter(i=>i>=0);
-  for(let i=0;i<nR&&NE<MAXE-1;i++){const id=r()<.5&&vis.length?pick(vis,r):pick(rares,r),it=ITEMS[id],p=place(it[0],it[1]);if(!p)continue;const e=add(7,p[0],p[1],id,0);e.s=it[2];e.c=it[3];e.hb=it[1]/2;e.rare=1;L.rares++;}}
+  for(let i=0;i<nR&&NE<MAXE-1;i++){const id=r()<.5&&vis.length?pick(vis,r):pick(rares,r),it=ITEMS[id],sc=sizeMul(r,.95,1.25),p=place(it[0]*sc,it[1]*sc);if(!p)continue;const e=add(7,p[0],p[1],id,0);e.sc=sc;e.s=Math.max(6,Math.round(it[2]*sc));e.c=it[3];e.hb=it[1]/2*sc;e.rare=1;L.rares++;}}
  NOB=0;for(let i=0;i<NE;i++){const e=E[i];if(!e.mv&&e.s>=20){OBS[NOB*3]=e.x;OBS[NOB*3+1]=e.y;OBS[NOB*3+2]=e.s+10;NOB++;}}
  for(let i=0;i<NE;i++)assignSprite(E[i]);
  // draw order: statics by bottom edge, then roamers, then traffic
@@ -503,7 +509,7 @@ function buildLevel(n,seed){if(!(seed>=0))seed=randSeed();L.seed=seed>>>0;const 
  const sim=gn=>{let rr=r0;for(const s of rest){if(s>=rr*.95)return 0;rr=Math.min(190,Math.sqrt(rr*rr+gn*s*s));}return rr;};
  let lo=.02,hi=8;for(let q=0;q<40;q++){const m=(lo+hi)/2;if(sim(m)>=tg)hi=m;else lo=m;}
  L.w=worldOf(n);L.total=L.left=NE;L.par=Math.round(22+NE*.38);L.worldDone=0;
- L.gain=hi*1.22;L.n=n;L.tg=tg;L.t=0;L.earned=0;L.winT=0;L.done=0;L.treat=pickTreat(L.seed);L.hint=-1;L.hintT=3.2;hole_.x=hx;hole_.y=hy;hole_.r=hole_.rt=r0;nudgeHoleOffRoad();for(const b of BB)b.on=0;for(const b of SKR)b.on=0;for(const b of SNW)b.on=0;
+ L.gain=hi*1.28;L.n=n;L.tg=tg;L.t=0;L.earned=0;L.winT=0;L.done=0;L.treat=pickTreat(L.seed);L.hint=-1;L.hintT=3.2;hole_.x=hx;hole_.y=hy;hole_.r=hole_.rt=r0;nudgeHoleOffRoad();for(const b of BB)b.on=0;for(const b of SKR)b.on=0;for(const b of SNW)b.on=0;
  for(const p of YP)p.on=0;for(const p of CP)p.on=0;moveAll();
  {const rr=r0*.95,hx=hole_.x,hy=hole_.y;let bd=1e12;for(let i=0;i<NE;i++){const e=E[i];if(!e.alive||e.fall||e.s>=rr)continue;const d=(e.x-hx)**2+(e.y-hy)**2;if(d<bd){bd=d;L.hint=i;}}}}
 function lightAt(pi,s,dir){const P=PATHS[pi];for(const J of JUNCTS){for(const arm of J.arms){if(arm.pi!==pi)continue;const d=ahead(s,arm.s,dir,P.len,P.loop);if(d>0&&d<80){const ph=juncPhase(J,arm.group);if(ph!==2)return d;}}}return 0;}
@@ -598,15 +604,15 @@ function render(){
  // falling things, clipped to the hole
  let anyFall=0;for(let i=0;i<NE;i++)if(E[i].fall){anyFall=1;break;}
  if(anyFall){g.save();g.setTransform(1,0,0,1,0,0);const hx=hole_.x*K-cxd,hy=hole_.y*K-cyd;g.beginPath();g.ellipse(hx,hy,hole_.r*K,hole_.r*TILT*K,0,0,TAU);g.clip();
-  for(let i=0;i<NE;i++){const e=E[i];if(!e.fall||!e.spr)continue;const p=e.fall/.5,ez=p*p,px=(e.fx+(hole_.x-e.fx)*ez)*K-cxd,py=(e.fy+(hole_.y+hole_.r*.2-e.fy)*ez+p*hole_.r*.3)*K-cyd,sc=1-.75*p,an=(i&1?2:-2)*p,co=Math.cos(an)*sc,si=Math.sin(an)*sc;
+  for(let i=0;i<NE;i++){const e=E[i];if(!e.fall||!e.spr)continue;const p=e.fall/.5,ez=p*p,px=(e.fx+(hole_.x-e.fx)*ez)*K-cxd,py=(e.fy+(hole_.y+hole_.r*.2-e.fy)*ez+p*hole_.r*.3)*K-cyd,sc=(e.sc||1)*(1-.75*p),an=(i&1?2:-2)*p,co=Math.cos(an)*sc,si=Math.sin(an)*sc;
    g.setTransform(co,si,-si,co,px,py);g.drawImage(e.spr.c,-e.spr.ox,-e.spr.oy);}
   g.restore();}
  g.setTransform(1,0,0,1,0,0);
 if(P.rw[8]&&L.left>0&&L.left<=3){const gl=SP.glow,ga=.38+.32*Math.abs(Math.sin(L.t*4));g.globalAlpha=ga;
  for(let i=0;i<NE;i++){const e=E[i];if(!e.alive||e.fall)continue;const sc=Math.max(.9,(e.s+16)/34);g.setTransform(sc,0,0,sc,Math.round(e.x*K)-cxd,Math.round(e.y*K)-cyd);g.drawImage(gl.c,-gl.ox,-gl.oy);}
  g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);}
- for(let j=0;j<NE;j++){const e=E[ORDER[j]];if(!e.alive||e.fall||!e.spr)continue;const s=e.spr;
-  if(e.rot){const px=Math.round(e.x*K)-cxd,py=Math.round(e.y*K)-cyd,rad=Math.max(s.ox,s.oy);if(px-rad>cv.width||py-rad>cv.height||px+rad<0||py+rad<0)continue;const co=Math.cos(e.rot),si=Math.sin(e.rot);g.setTransform(co,si,-si,co,px,py);g.drawImage(s.c,-s.ox,-s.oy);g.setTransform(1,0,0,1,0,0);}
+ for(let j=0;j<NE;j++){const e=E[ORDER[j]];if(!e.alive||e.fall||!e.spr)continue;const s=e.spr,sc=e.sc||1;
+  if(e.rot||sc!==1){const px=Math.round(e.x*K)-cxd,py=Math.round(e.y*K)-cyd,rad=Math.max(s.ox,s.oy)*sc;if(px-rad>cv.width||py-rad>cv.height||px+rad<0||py+rad<0)continue;const an=e.rot||0,co=Math.cos(an)*sc,si=Math.sin(an)*sc;g.setTransform(co,si,-si,co,px,py);g.drawImage(s.c,-s.ox,-s.oy);g.setTransform(1,0,0,1,0,0);}
   else{const px=Math.round(e.x*K)-cxd-s.ox,py=Math.round(e.y*K)-cyd-s.oy;if(px>cv.width||py>cv.height||px+s.c.width<0||py+s.c.height<0)continue;g.drawImage(s.c,px,py);}}
  for(const p of CP)if(p.on&&p.s>=0){const s=SP.pop[p.s];g.globalAlpha=p.t>.6?Math.max(0,(1-p.t)/.4):1;g.drawImage(s.c,Math.round(p.x*K)-cxd-s.ox,Math.round((p.y-p.t*40)*K)-cyd-s.oy);}
  g.globalAlpha=1;

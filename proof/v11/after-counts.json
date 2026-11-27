@@ -1,0 +1,850 @@
+{
+  "shots": [
+    {
+      "n": 1,
+      "w": 0,
+      "NE": 101,
+      "types": {
+        "person": 16,
+        "bin": 5,
+        "bench": 4,
+        "tree": 8,
+        "car": 6,
+        "bus": 0,
+        "house": 3,
+        "light": 8,
+        "item": 51
+      },
+      "minS": 6,
+      "medS": 18,
+      "maxS": 102,
+      "minSc": 0.85,
+      "medSc": 1.24,
+      "maxSc": 1.76,
+      "par": 60,
+      "tg": 122,
+      "gain": 0.213,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 5,
+      "w": 0,
+      "NE": 120,
+      "types": {
+        "person": 18,
+        "bin": 6,
+        "bench": 5,
+        "tree": 10,
+        "car": 8,
+        "bus": 1,
+        "house": 5,
+        "light": 8,
+        "item": 59
+      },
+      "minS": 6,
+      "medS": 19,
+      "maxS": 117,
+      "minSc": 0.88,
+      "medSc": 1.21,
+      "maxSc": 2.02,
+      "par": 68,
+      "tg": 138,
+      "gain": 0.17,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 6,
+      "w": 1,
+      "NE": 113,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 113
+      },
+      "minS": 8,
+      "medS": 18,
+      "maxS": 85,
+      "minSc": 0.96,
+      "medSc": 1.41,
+      "maxSc": 1.73,
+      "par": 65,
+      "tg": 104,
+      "gain": 0.179,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 11,
+      "w": 2,
+      "NE": 112,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 112
+      },
+      "minS": 9,
+      "medS": 18,
+      "maxS": 103,
+      "minSc": 0.96,
+      "medSc": 1.4,
+      "maxSc": 1.74,
+      "par": 65,
+      "tg": 123,
+      "gain": 0.347,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 16,
+      "w": 3,
+      "NE": 112,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 112
+      },
+      "minS": 9,
+      "medS": 18,
+      "maxS": 93,
+      "minSc": 0.97,
+      "medSc": 1.43,
+      "maxSc": 1.74,
+      "par": 65,
+      "tg": 112,
+      "gain": 0.272,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 21,
+      "w": 4,
+      "NE": 124,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 124
+      },
+      "minS": 7,
+      "medS": 15,
+      "maxS": 97,
+      "minSc": 0.95,
+      "medSc": 1.44,
+      "maxSc": 1.74,
+      "par": 69,
+      "tg": 117,
+      "gain": 0.405,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 22,
+      "w": 5,
+      "NE": 123,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 123
+      },
+      "minS": 8,
+      "medS": 14,
+      "maxS": 97,
+      "minSc": 0.99,
+      "medSc": 1.35,
+      "maxSc": 1.75,
+      "par": 69,
+      "tg": 117,
+      "gain": 0.495,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 23,
+      "w": 6,
+      "NE": 123,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 123
+      },
+      "minS": 7,
+      "medS": 14,
+      "maxS": 97,
+      "minSc": 0.96,
+      "medSc": 1.47,
+      "maxSc": 1.74,
+      "par": 69,
+      "tg": 117,
+      "gain": 0.404,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 24,
+      "w": 7,
+      "NE": 123,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 123
+      },
+      "minS": 7,
+      "medS": 15,
+      "maxS": 91,
+      "minSc": 0.97,
+      "medSc": 1.44,
+      "maxSc": 1.75,
+      "par": 69,
+      "tg": 110,
+      "gain": 0.316,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 25,
+      "w": 8,
+      "NE": 123,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 123
+      },
+      "minS": 6,
+      "medS": 15,
+      "maxS": 97,
+      "minSc": 0.96,
+      "medSc": 1.49,
+      "maxSc": 1.74,
+      "par": 69,
+      "tg": 117,
+      "gain": 0.35,
+      "r0": 30,
+      "nospr": 0
+    },
+    {
+      "n": 26,
+      "w": 9,
+      "NE": 122,
+      "types": {
+        "person": 0,
+        "bin": 0,
+        "bench": 0,
+        "tree": 0,
+        "car": 0,
+        "bus": 0,
+        "house": 0,
+        "light": 0,
+        "item": 122
+      },
+      "minS": 7,
+      "medS": 13,
+      "maxS": 91,
+      "minSc": 0.96,
+      "medSc": 1.41,
+      "maxSc": 1.75,
+      "par": 68,
+      "tg": 110,
+      "gain": 0.348,
+      "r0": 30,
+      "nospr": 0
+    }
+  ],
+  "all": [
+    {
+      "n": 1,
+      "NE": 101,
+      "maxS": 102,
+      "tg": 122,
+      "par": 60,
+      "gain": 0.213,
+      "r0": 30,
+      "cleared": {
+        "left": 0,
+        "r": 145,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 145
+      },
+      "win": "win"
+    },
+    {
+      "n": 2,
+      "NE": 105,
+      "maxS": 113,
+      "tg": 133,
+      "par": 62,
+      "gain": 0.209,
+      "r0": 30,
+      "cleared": {
+        "left": 0,
+        "r": 158.3,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 158.3
+      },
+      "win": "win"
+    },
+    {
+      "n": 3,
+      "NE": 111,
+      "maxS": 120,
+      "tg": 141,
+      "par": 64,
+      "gain": 0.22,
+      "r0": 30,
+      "cleared": {
+        "left": 0,
+        "r": 168.4,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 168.4
+      },
+      "win": "win"
+    },
+    {
+      "n": 4,
+      "NE": 115,
+      "maxS": 117,
+      "tg": 138,
+      "par": 66,
+      "gain": 0.172,
+      "r0": 30,
+      "cleared": {
+        "left": 0,
+        "r": 162.7,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 162.7
+      },
+      "win": "win"
+    },
+    {
+      "n": 5,
+      "NE": 120,
+      "maxS": 117,
+      "tg": 138,
+      "par": 68,
+      "gain": 0.17,
+      "r0": 30,
+      "cleared": {
+        "left": 0,
+        "r": 162.7,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 162.7
+      },
+      "win": "win"
+    },
+    {
+      "n": 6,
+      "NE": 113,
+      "maxS": 85,
+      "tg": 104,
+      "par": 65,
+      "gain": 0.127,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 117.3,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 117.3
+      },
+      "win": "win"
+    },
+    {
+      "n": 7,
+      "NE": 114,
+      "maxS": 85,
+      "tg": 104,
+      "par": 65,
+      "gain": 0.117,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 117,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 117
+      },
+      "win": "win"
+    },
+    {
+      "n": 8,
+      "NE": 113,
+      "maxS": 85,
+      "tg": 104,
+      "par": 65,
+      "gain": 0.188,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 119.1,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 119.1
+      },
+      "win": "win"
+    },
+    {
+      "n": 9,
+      "NE": 113,
+      "maxS": 85,
+      "tg": 104,
+      "par": 65,
+      "gain": 0.091,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 116.2,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 116.2
+      },
+      "win": "win"
+    },
+    {
+      "n": 10,
+      "NE": 112,
+      "maxS": 85,
+      "tg": 104,
+      "par": 65,
+      "gain": 0.177,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 118.8,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 118.8
+      },
+      "win": "win"
+    },
+    {
+      "n": 11,
+      "NE": 113,
+      "maxS": 103,
+      "tg": 123,
+      "par": 65,
+      "gain": 0.273,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 145.8,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 145.8
+      },
+      "win": "win"
+    },
+    {
+      "n": 12,
+      "NE": 112,
+      "maxS": 103,
+      "tg": 123,
+      "par": 65,
+      "gain": 0.275,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 145.9,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 145.9
+      },
+      "win": "win"
+    },
+    {
+      "n": 13,
+      "NE": 113,
+      "maxS": 103,
+      "tg": 123,
+      "par": 65,
+      "gain": 0.277,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 145.9,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 145.9
+      },
+      "win": "win"
+    },
+    {
+      "n": 14,
+      "NE": 112,
+      "maxS": 103,
+      "tg": 123,
+      "par": 65,
+      "gain": 0.285,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 146.2,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 146.2
+      },
+      "win": "win"
+    },
+    {
+      "n": 15,
+      "NE": 113,
+      "maxS": 103,
+      "tg": 123,
+      "par": 65,
+      "gain": 0.273,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 145.8,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 145.8
+      },
+      "win": "win"
+    },
+    {
+      "n": 16,
+      "NE": 114,
+      "maxS": 93,
+      "tg": 112,
+      "par": 65,
+      "gain": 0.205,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 129.7,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 129.7
+      },
+      "win": "win"
+    },
+    {
+      "n": 17,
+      "NE": 113,
+      "maxS": 93,
+      "tg": 112,
+      "par": 65,
+      "gain": 0.212,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 129.9,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 129.9
+      },
+      "win": "win"
+    },
+    {
+      "n": 18,
+      "NE": 112,
+      "maxS": 93,
+      "tg": 112,
+      "par": 65,
+      "gain": 0.214,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 130,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 130
+      },
+      "win": "win"
+    },
+    {
+      "n": 19,
+      "NE": 113,
+      "maxS": 93,
+      "tg": 112,
+      "par": 65,
+      "gain": 0.21,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 129.9,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 129.9
+      },
+      "win": "win"
+    },
+    {
+      "n": 20,
+      "NE": 112,
+      "maxS": 93,
+      "tg": 112,
+      "par": 65,
+      "gain": 0.21,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 129.9,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 129.9
+      },
+      "win": "win"
+    },
+    {
+      "n": 21,
+      "NE": 122,
+      "maxS": 97,
+      "tg": 117,
+      "par": 68,
+      "gain": 0.324,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 139.9,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 139.9
+      },
+      "win": "win"
+    },
+    {
+      "n": 22,
+      "NE": 124,
+      "maxS": 97,
+      "tg": 117,
+      "par": 69,
+      "gain": 0.391,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 142.1,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 142.1
+      },
+      "win": "win"
+    },
+    {
+      "n": 23,
+      "NE": 122,
+      "maxS": 97,
+      "tg": 117,
+      "par": 68,
+      "gain": 0.315,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 139.6,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 139.6
+      },
+      "win": "win"
+    },
+    {
+      "n": 24,
+      "NE": 123,
+      "maxS": 91,
+      "tg": 110,
+      "par": 69,
+      "gain": 0.241,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 128.4,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 128.4
+      },
+      "win": "win"
+    },
+    {
+      "n": 25,
+      "NE": 123,
+      "maxS": 97,
+      "tg": 117,
+      "par": 69,
+      "gain": 0.27,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 138.1,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 138.1
+      },
+      "win": "win"
+    },
+    {
+      "n": 26,
+      "NE": 123,
+      "maxS": 91,
+      "tg": 110,
+      "par": 69,
+      "gain": 0.26,
+      "r0": 60,
+      "cleared": {
+        "left": 0,
+        "r": 129,
+        "stuck": false,
+        "maxR": 190
+      },
+      "after": {
+        "left": 0,
+        "allEaten": true,
+        "finalR": 129
+      },
+      "win": "win"
+    }
+  ],
+  "errors": []
+}
