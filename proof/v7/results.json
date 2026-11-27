@@ -1,0 +1,1107 @@
+{
+ "levels": [
+  {
+   "level": 1,
+   "world": "Town",
+   "n": 1,
+   "w": 0,
+   "NE": 160,
+   "left": 160,
+   "maxS": 72,
+   "tg": 90,
+   "gain": 0.163,
+   "r0": 30,
+   "par": 83,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 106.6,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 106.6
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0
+  },
+  {
+   "level": 2,
+   "world": "Town",
+   "n": 2,
+   "w": 0,
+   "NE": 172,
+   "left": 172,
+   "maxS": 82,
+   "tg": 101,
+   "gain": 0.131,
+   "r0": 30,
+   "par": 87,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 114.6,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 114.6
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0
+  },
+  {
+   "level": 3,
+   "world": "Town",
+   "n": 3,
+   "w": 0,
+   "NE": 184,
+   "left": 184,
+   "maxS": 86,
+   "tg": 105,
+   "gain": 0.114,
+   "r0": 30,
+   "par": 92,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 118.7,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 118.7
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0
+  },
+  {
+   "level": 4,
+   "world": "Town",
+   "n": 4,
+   "w": 0,
+   "NE": 196,
+   "left": 196,
+   "maxS": 96,
+   "tg": 116,
+   "gain": 0.109,
+   "r0": 30,
+   "par": 96,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 131.2,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 131.2
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0
+  },
+  {
+   "level": 5,
+   "world": "Town",
+   "n": 5,
+   "w": 0,
+   "NE": 208,
+   "left": 208,
+   "maxS": 96,
+   "tg": 116,
+   "gain": 0.101,
+   "r0": 30,
+   "par": 101,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 137.9,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 137.9
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 0
+  },
+  {
+   "level": 6,
+   "world": "Space",
+   "n": 6,
+   "w": 1,
+   "NE": 200,
+   "left": 200,
+   "maxS": 84,
+   "tg": 103,
+   "gain": 0.148,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 114.9,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 114.9
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 7,
+   "world": "Space",
+   "n": 7,
+   "w": 1,
+   "NE": 200,
+   "left": 200,
+   "maxS": 84,
+   "tg": 103,
+   "gain": 0.138,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 114.6,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 114.6
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 8,
+   "world": "Space",
+   "n": 8,
+   "w": 1,
+   "NE": 200,
+   "left": 200,
+   "maxS": 84,
+   "tg": 103,
+   "gain": 0.157,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 115.1,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 115.1
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 9,
+   "world": "Space",
+   "n": 9,
+   "w": 1,
+   "NE": 200,
+   "left": 200,
+   "maxS": 84,
+   "tg": 103,
+   "gain": 0.128,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 114.2,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 114.2
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 10,
+   "world": "Space",
+   "n": 10,
+   "w": 1,
+   "NE": 200,
+   "left": 200,
+   "maxS": 84,
+   "tg": 103,
+   "gain": 0.149,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 114.9,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 114.9
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 0
+  },
+  {
+   "level": 11,
+   "world": "Magical",
+   "n": 11,
+   "w": 2,
+   "NE": 200,
+   "left": 200,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.177,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 123,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 123
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 12,
+   "world": "Magical",
+   "n": 12,
+   "w": 2,
+   "NE": 200,
+   "left": 200,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.18,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 123.1,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 123.1
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 13,
+   "world": "Magical",
+   "n": 13,
+   "w": 2,
+   "NE": 200,
+   "left": 200,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.184,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 123.2,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 123.2
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 14,
+   "world": "Magical",
+   "n": 14,
+   "w": 2,
+   "NE": 200,
+   "left": 200,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.181,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 123.2,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 123.2
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 15,
+   "world": "Magical",
+   "n": 15,
+   "w": 2,
+   "NE": 200,
+   "left": 200,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.185,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 123.3,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 123.3
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 0
+  },
+  {
+   "level": 16,
+   "world": "Undersea",
+   "n": 16,
+   "w": 3,
+   "NE": 200,
+   "left": 200,
+   "maxS": 92,
+   "tg": 111,
+   "gain": 0.211,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 126.6,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 126.6
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 17,
+   "world": "Undersea",
+   "n": 17,
+   "w": 3,
+   "NE": 200,
+   "left": 200,
+   "maxS": 92,
+   "tg": 111,
+   "gain": 0.21,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 126.5,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 126.5
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 18,
+   "world": "Undersea",
+   "n": 18,
+   "w": 3,
+   "NE": 200,
+   "left": 200,
+   "maxS": 92,
+   "tg": 111,
+   "gain": 0.214,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 126.7,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 126.7
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 19,
+   "world": "Undersea",
+   "n": 19,
+   "w": 3,
+   "NE": 200,
+   "left": 200,
+   "maxS": 92,
+   "tg": 111,
+   "gain": 0.212,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 126.6,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 126.6
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 0,
+   "newRw": 0
+  },
+  {
+   "level": 20,
+   "world": "Undersea",
+   "n": 20,
+   "w": 3,
+   "NE": 200,
+   "left": 200,
+   "maxS": 92,
+   "tg": 111,
+   "gain": 0.208,
+   "r0": 60,
+   "par": 98,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 126.5,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 126.5
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 0
+  },
+  {
+   "level": 21,
+   "world": "Dinosaur Land",
+   "n": 21,
+   "w": 4,
+   "NE": 236,
+   "left": 236,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.258,
+   "r0": 60,
+   "par": 112,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 125.7,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 125.7
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 1
+  },
+  {
+   "level": 22,
+   "world": "Sweet Shop",
+   "n": 22,
+   "w": 5,
+   "NE": 247,
+   "left": 247,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.286,
+   "r0": 60,
+   "par": 116,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 126.6,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 126.6
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 1
+  },
+  {
+   "level": 23,
+   "world": "Jungle",
+   "n": 23,
+   "w": 6,
+   "NE": 210,
+   "left": 210,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.221,
+   "r0": 60,
+   "par": 102,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 124.5,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 124.5
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 1
+  },
+  {
+   "level": 24,
+   "world": "North Pole",
+   "n": 24,
+   "w": 7,
+   "NE": 210,
+   "left": 210,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.275,
+   "r0": 60,
+   "par": 102,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 126.2,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 126.2
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 1
+  },
+  {
+   "level": 25,
+   "world": "Farmyard",
+   "n": 25,
+   "w": 8,
+   "NE": 210,
+   "left": 210,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.232,
+   "r0": 60,
+   "par": 102,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 124.8,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 124.8
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 1
+  },
+  {
+   "level": 26,
+   "world": "Fairground",
+   "n": 26,
+   "w": 9,
+   "NE": 210,
+   "left": 210,
+   "maxS": 90,
+   "tg": 109,
+   "gain": 0.25,
+   "r0": 60,
+   "par": 102,
+   "state": "play",
+   "cleared": {
+    "left": 0,
+    "r": 125.4,
+    "stuck": false,
+    "maxR": 190
+   },
+   "after": {
+    "left": 0,
+    "allEaten": true,
+    "finalR": 125.4
+   },
+   "win": "win",
+   "stars": 3,
+   "worldDone": 1,
+   "newRw": 1
+  }
+ ],
+ "errors": [
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')",
+  "Cannot read properties of null (reading 'c')"
+ ],
+ "boot": {
+  "state": "map",
+  "mp": 26,
+  "stars": 26,
+  "owned": 14,
+  "rw": 10
+ },
+ "migrate": {
+  "coins": 77,
+  "starsLen": 26,
+  "ownedLen": 14,
+  "rwLen": 10,
+  "rw": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "ownedNew": [
+   1,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "skin": 9,
+  "open21": true
+ },
+ "rewards": {
+  "rw": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "owned": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "skin": 0
+ },
+ "afterAll": {
+  "state": "map",
+  "rw": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "stars": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "owned": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "skinsPage": "skins",
+ "glow": {
+  "left": 3,
+  "arrow": -1,
+  "rw8": 1,
+  "clear": {
+   "left": 3,
+   "r": 114.5,
+   "stuck": true,
+   "maxR": 190
+  }
+ },
+ "sprinkle": {
+  "left": 246,
+  "sprinkles": 5,
+  "rw5": 1
+ },
+ "flurry": {
+  "flakes": 4,
+  "skin": 12,
+  "left": 209
+ },
+ "resume": {
+  "state": "pause",
+  "level": 21,
+  "left": 227,
+  "NE": 236,
+  "after": "play"
+ },
+ "bot": [
+  {
+   "level": 1,
+   "state": "play",
+   "left": 0,
+   "gameTime": 48,
+   "par": 83,
+   "finalR": 106.6,
+   "frames": 957,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 33.3,
+   "over20ms": 2,
+   "cpuP50": 0.3,
+   "cpuP99": 1.4,
+   "cpuMax": 2.4
+  },
+  {
+   "level": 21,
+   "state": "play",
+   "left": 0,
+   "gameTime": 34.5,
+   "par": 112,
+   "finalR": 125.7,
+   "frames": 688,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.3,
+   "cpuP99": 1.8,
+   "cpuMax": 5.7
+  }
+ ],
+ "sizes": [
+  {
+   "size": "1024x768",
+   "level": 5,
+   "objects": 208,
+   "frames": 560,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.3,
+   "cpuP99": 2,
+   "cpuMax": 2.7
+  },
+  {
+   "size": "1024x768",
+   "level": 22,
+   "objects": 247,
+   "frames": 560,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.3,
+   "cpuP99": 1.1,
+   "cpuMax": 3.5
+  },
+  {
+   "size": "768x1024",
+   "level": 5,
+   "objects": 208,
+   "frames": 563,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 33.4,
+   "over20ms": 2,
+   "cpuP50": 0.3,
+   "cpuP99": 1.5,
+   "cpuMax": 7.1
+  },
+  {
+   "size": "768x1024",
+   "level": 22,
+   "objects": 247,
+   "frames": 560,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.3,
+   "cpuP99": 2.4,
+   "cpuMax": 3.8
+  },
+  {
+   "size": "1180x820",
+   "level": 5,
+   "objects": 208,
+   "frames": 561,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.3,
+   "cpuP99": 1.6,
+   "cpuMax": 5.4
+  },
+  {
+   "size": "1180x820",
+   "level": 22,
+   "objects": 247,
+   "frames": 557,
+   "dtP50": 16.7,
+   "dtP99": 33.2,
+   "dtMax": 33.4,
+   "over20ms": 6,
+   "cpuP50": 0.3,
+   "cpuP99": 1.8,
+   "cpuMax": 3.7
+  },
+  {
+   "size": "820x1180",
+   "level": 5,
+   "objects": 208,
+   "frames": 550,
+   "dtP50": 16.7,
+   "dtP99": 33.4,
+   "dtMax": 66.6,
+   "over20ms": 14,
+   "cpuP50": 0.3,
+   "cpuP99": 2.7,
+   "cpuMax": 4.9
+  },
+  {
+   "size": "820x1180",
+   "level": 22,
+   "objects": 247,
+   "frames": 561,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.3,
+   "cpuP99": 2,
+   "cpuMax": 2.2
+  },
+  {
+   "size": "1366x1024",
+   "level": 5,
+   "objects": 208,
+   "frames": 555,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 83.4,
+   "over20ms": 4,
+   "cpuP50": 0.3,
+   "cpuP99": 1.4,
+   "cpuMax": 2.6
+  },
+  {
+   "size": "1366x1024",
+   "level": 22,
+   "objects": 247,
+   "frames": 560,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 33.3,
+   "over20ms": 1,
+   "cpuP50": 0.2,
+   "cpuP99": 1.6,
+   "cpuMax": 2.7
+  },
+  {
+   "size": "1024x1366",
+   "level": 5,
+   "objects": 208,
+   "frames": 560,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.2,
+   "cpuP99": 1.5,
+   "cpuMax": 2.9
+  },
+  {
+   "size": "1024x1366",
+   "level": 22,
+   "objects": 247,
+   "frames": 560,
+   "dtP50": 16.7,
+   "dtP99": 16.8,
+   "dtMax": 16.8,
+   "over20ms": 0,
+   "cpuP50": 0.2,
+   "cpuP99": 1.4,
+   "cpuMax": 2.8
+  }
+ ]
+}
