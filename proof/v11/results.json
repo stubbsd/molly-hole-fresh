@@ -270,5 +270,22 @@
       "dtP50": 16.7,
       "cpuP50": 0.3
     }
+  },
+  "liveOffline": {
+    "url": "https://stubbsd.github.io/molly-hole-fresh/",
+    "cache": "molly-hole-fresh-v11",
+    "viewport": "1180x820",
+    "offlineReload": "map",
+    "play": {
+      "s": "play",
+      "r": 30.6,
+      "coins": 1,
+      "t": 3.69,
+      "NE": 100,
+      "maxS": 101,
+      "scMin": 0.94,
+      "scMax": 2.0
+    },
+    "shot": "proof/v11/live-offline-1180x820.png"
   }
 }
