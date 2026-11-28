@@ -1,0 +1,112 @@
+[
+  {
+    "n": 0,
+    "name": "town",
+    "count": 94,
+    "cap": 100,
+    "large": 11,
+    "landmarks": 11,
+    "onPath": 8,
+    "cars": 13,
+    "lights": 8
+  },
+  {
+    "n": 1,
+    "name": "space",
+    "count": 94,
+    "cap": 100,
+    "large": 12,
+    "landmarks": 10,
+    "onPath": 3,
+    "cars": 0,
+    "lights": 0
+  },
+  {
+    "n": 2,
+    "name": "magical",
+    "count": 94,
+    "cap": 100,
+    "large": 8,
+    "landmarks": 8,
+    "onPath": 0,
+    "cars": 0,
+    "lights": 0
+  },
+  {
+    "n": 3,
+    "name": "undersea",
+    "count": 94,
+    "cap": 100,
+    "large": 11,
+    "landmarks": 9,
+    "onPath": 1,
+    "cars": 0,
+    "lights": 0
+  },
+  {
+    "n": 4,
+    "name": "dino",
+    "count": 94,
+    "cap": 100,
+    "large": 9,
+    "landmarks": 8,
+    "onPath": 0,
+    "cars": 0,
+    "lights": 0
+  },
+  {
+    "n": 5,
+    "name": "sweet",
+    "count": 94,
+    "cap": 100,
+    "large": 8,
+    "landmarks": 8,
+    "onPath": 0,
+    "cars": 0,
+    "lights": 0
+  },
+  {
+    "n": 6,
+    "name": "jungle",
+    "count": 94,
+    "cap": 100,
+    "large": 12,
+    "landmarks": 9,
+    "onPath": 0,
+    "cars": 0,
+    "lights": 0
+  },
+  {
+    "n": 7,
+    "name": "north",
+    "count": 94,
+    "cap": 100,
+    "large": 9,
+    "landmarks": 9,
+    "onPath": 0,
+    "cars": 0,
+    "lights": 0
+  },
+  {
+    "n": 8,
+    "name": "farm",
+    "count": 94,
+    "cap": 100,
+    "large": 8,
+    "landmarks": 8,
+    "onPath": 3,
+    "cars": 3,
+    "lights": 0
+  },
+  {
+    "n": 9,
+    "name": "fair",
+    "count": 94,
+    "cap": 100,
+    "large": 9,
+    "landmarks": 9,
+    "onPath": 0,
+    "cars": 0,
+    "lights": 0
+  }
+]

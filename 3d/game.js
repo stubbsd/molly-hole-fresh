@@ -118,7 +118,7 @@ function place(s,tries){
 let PATHS=[],JUNCTS=[];
 function bez4(a,c1,c2,b,t){const u=1-t,uu=u*u,u3=uu*u,tt=t*t,t3=tt*t;return[u3*a[0]+3*uu*t*c1[0]+3*u*tt*c2[0]+t3*b[0],u3*a[1]+3*uu*t*c1[1]+3*u*tt*c2[1]+t3*b[1]];}
 function smooth(points,bend){const out=[points[0]];for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,bulge=bend*(i%2?1:-1);
-  const c1=[a[0]+dx*.35+nx*bulge,a[1]+dy*.35+ny*bulge],c2=[a[0]+dx*.65-nx*bulge*.45,a[1]+dy*.65-ny*bulge*.45],n=Math.max(6,Math.ceil(L/40));
+  const c1=[a[0]+dx*.35+nx*bulge,a[1]+dy*.35+ny*bulge],c2=[a[0]+dx*.65-nx*bulge*.45,a[1]+dy*.65-ny*bulge*.45],n=Math.max(8,Math.ceil(L/28));
   for(let k=1;k<=n;k++)out.push(bez4(a,c1,c2,b,k/n));}return out;}
 function bakePath(pts,w){const seg=[];let acc=0;for(let i=0;i<pts.length-1;i++){const dx=pts[i+1][0]-pts[i][0],dy=pts[i+1][1]-pts[i][1],len=Math.hypot(dx,dy)||1;seg.push({x:pts[i][0],y:pts[i][1],dx,dy,len,acc,nx:-dy/len,ny:dx/len});acc+=len;}return{pts,w,seg,len:acc};}
 function pathAt(P,s){let d=((s%P.len)+P.len)%P.len,i=0;for(;i<P.seg.length-1&&d>P.seg[i].acc+P.seg[i].len;i++){}const sg=P.seg[i],t=(d-sg.acc)/sg.len;return{x:sg.x+sg.dx*t,y:sg.y+sg.dy*t,ang:Math.atan2(sg.dy,sg.dx),nx:sg.nx,ny:sg.ny};}
@@ -691,56 +691,103 @@ function bush(x,z){
 
 function mergeGeos(geos){
   const chunks=[];let n=0;
-  for(const g of geos){const ng=g.index?g.toNonIndexed():g;const a=ng.attributes.position.array;chunks.push(a);n+=a.length;if(ng!==g)ng.dispose();g.dispose();}
+  for(const g of geos){if(!g)continue;const ng=g.index?g.toNonIndexed():g;const a=ng.attributes.position.array;chunks.push(a);n+=a.length;if(ng!==g)ng.dispose();g.dispose();}
+  if(!n)return null;
   const pos=new Float32Array(n);let o=0;for(const a of chunks){pos.set(a,o);o+=a.length;}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.computeVertexNormals();return geo;
 }
-function addMergedPath(P,width,col,y){
-  const geos=[];
-  for(const sg of P.seg){
-    const geo=new THREE.BoxGeometry(width,0.8,sg.len+width*0.08);
-    const m=new THREE.Matrix4();
-    m.makeRotationY(Math.atan2(sg.dx,sg.dy));
-    m.setPosition(sg.x+sg.dx/2,y,sg.y+sg.dy/2);
-    geo.applyMatrix4(m);
-    geos.push(geo);
+// Thin ground layers so the hole can sit clearly above them, and so box sides do not stair-step at bends.
+const Y_SPOT=0.05,Y_CURB=0.12,Y_ROAD=0.22,Y_JUNC=0.23,Y_MARK=0.32,Y_HOLE=1.35;
+function groundMat(color,opts){
+  const m=new THREE.MeshLambertMaterial({color,depthWrite:opts&&opts.depthWrite===false?false:true,transparent:!!(opts&&opts.transparent),opacity:(opts&&opts.opacity)!=null?opts.opacity:1,polygonOffset:true,polygonOffsetFactor:opts&&opts.factor||0,polygonOffsetUnits:opts&&opts.units||0});
+  return m;
+}
+function cleanPts(pts,loop){
+  const out=[];
+  for(let i=0;i<pts.length;i++){const p=pts[i];if(!out.length){out.push(p);continue;}const q=out[out.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])>1.2)out.push(p);}
+  if(loop&&out.length>2){const a=out[0],b=out[out.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<10)out.pop();}
+  return out;
+}
+function makeRibbonGeo(rawPts,width,loop){
+  const pts=cleanPts(rawPts,loop),n=pts.length,half=width/2;
+  if(n<2)return null;
+  const Lx=new Float32Array(n),Lz=new Float32Array(n),Rx=new Float32Array(n),Rz=new Float32Array(n);
+  for(let i=0;i<n;i++){
+    const prev=pts[(i-1+n)%n],cur=pts[i],next=pts[(i+1)%n];
+    const atStart=!loop&&i===0,atEnd=!loop&&i===n-1;
+    let n1x,n1z,n2x,n2z;
+    if(atStart){const tx=next[0]-cur[0],tz=next[1]-cur[1],l=Math.hypot(tx,tz)||1;n1x=n2x=-tz/l;n1z=n2z=tx/l;}
+    else if(atEnd){const tx=cur[0]-prev[0],tz=cur[1]-prev[1],l=Math.hypot(tx,tz)||1;n1x=n2x=-tz/l;n1z=n2z=tx/l;}
+    else{
+      const t1x=cur[0]-prev[0],t1z=cur[1]-prev[1],l1=Math.hypot(t1x,t1z)||1;
+      const t2x=next[0]-cur[0],t2z=next[1]-cur[1],l2=Math.hypot(t2x,t2z)||1;
+      n1x=-t1z/l1;n1z=t1x/l1;n2x=-t2z/l2;n2z=t2x/l2;
+    }
+    let mx=n1x+n2x,mz=n1z+n2z,ml=Math.hypot(mx,mz),scale=1;
+    if(ml>1e-6){mx/=ml;mz/=ml;const d=mx*n1x+mz*n1z;if(Math.abs(d)>0.45)scale=Math.min(1.2,1/d);else{mx=n1x;mz=n1z;}}
+    else{mx=n1x;mz=n1z;}
+    Lx[i]=cur[0]+mx*half*scale;Lz[i]=cur[1]+mz*half*scale;
+    Rx[i]=cur[0]-mx*half*scale;Rz[i]=cur[1]-mz*half*scale;
   }
-  if(!geos.length)return;
-  const mesh=new THREE.Mesh(mergeGeos(geos),mat(col));
-  mesh.receiveShadow=false;scene.add(mesh);
+  const segs=loop?n:n-1,pos=new Float32Array(segs*6*3);let o=0;
+  const vert=(x,z)=>{pos[o++]=x;pos[o++]=0;pos[o++]=z;};
+  for(let i=0;i<segs;i++){
+    const j=(i+1)%n;
+    // CCW in XZ when viewed from +Y so Lambert lighting hits the top face.
+    vert(Lx[i],Lz[i]);vert(Rx[j],Rz[j]);vert(Rx[i],Rz[i]);
+    vert(Lx[i],Lz[i]);vert(Lx[j],Lz[j]);vert(Rx[j],Rz[j]);
+  }
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.computeVertexNormals();return geo;
+}
+function discGeo(x,z,rad,seg){
+  const g=new THREE.CircleGeometry(rad,seg||20);g.rotateX(-Math.PI/2);g.translate(x,0,z);return g;
+}
+function addPathLayer(paths,widthOrFn,col,y,order){
+  const geos=[];let maxW=0;
+  for(const P of paths){
+    const w=typeof widthOrFn==='number'?widthOrFn:(typeof widthOrFn==='function'?widthOrFn(P):P.w||90);if(w>maxW)maxW=w;
+    const pts=cleanPts(P.pts,P.loop);
+    const g=makeRibbonGeo(pts,w,P.loop);if(g)geos.push(g);
+    // Round joins and end caps: a disc at every vertex keeps width constant and kills miter spikes.
+    for(const pt of pts)geos.push(discGeo(pt[0],pt[1],w/2,18));
+  }
+  for(const J of JUNCTS)geos.push(discGeo(J.x,J.y,maxW*0.72,24));
+  const geo=mergeGeos(geos);if(!geo)return;
+  const mesh=new THREE.Mesh(geo,groundMat(col,{factor:-1,units:-1}));
+  mesh.position.y=y;mesh.renderOrder=order;mesh.receiveShadow=false;scene.add(mesh);
 }
 function addGround(pal){
-  const gd=new THREE.Mesh(new THREE.PlaneGeometry(WW+400,WD+400),mat(pal.g));
-  gd.rotation.x=-Math.PI/2;gd.position.set(WW/2,0,WD/2);scene.add(gd);
+  const gd=new THREE.Mesh(new THREE.PlaneGeometry(WW+400,WD+400),groundMat(pal.g,{factor:1,units:1}));
+  gd.rotation.x=-Math.PI/2;gd.position.set(WW/2,0,WD/2);gd.renderOrder=0;scene.add(gd);
   const spots=[];
-  for(let i=0;i<18;i++){
-    const geo=new THREE.CircleGeometry(14+r()*18,10);
-    const m=new THREE.Matrix4();
-    m.makeRotationX(-Math.PI/2);
-    m.setPosition(r()*WW,0.12,r()*WD);
-    geo.applyMatrix4(m);
-    spots.push(geo);
-  }
-  const sm=new THREE.Mesh(mergeGeos(spots),mat(pal.g2));scene.add(sm);
+  for(let i=0;i<18;i++)spots.push(discGeo(r()*WW,r()*WD,14+r()*18,10));
+  const sg=mergeGeos(spots);if(!sg)return;
+  const sm=new THREE.Mesh(sg,groundMat(pal.g2,{depthWrite:false,factor:-1,units:-1}));
+  sm.position.y=Y_SPOT;sm.renderOrder=1;scene.add(sm);
 }
 function addRoadMarks(n,pal){
   if(!PATHS.length)return;
   const geos=[];
-  const step=n===0?70:46;
+  const step=n===0?70:46,dash=n===0?36:12,halfW=n===0?3:2.5,skip=n===0?70:50;
   for(const P of PATHS){
-    for(let s=0;s<P.len;s+=step){
-      if(nearJunc(pathAt(P,s).x,pathAt(P,s).y,n===0?70:50))continue;
-      const a=pathAt(P,s),b=pathAt(P,s+(n===0?36:10));
-      const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||8;
-      const geo=new THREE.BoxGeometry(n===0?6:5,0.5,len);
+    for(let s=8;s+dash<P.len-8;s+=step){
+      const a=pathAt(P,s);if(nearJunc(a.x,a.y,skip))continue;
+      const b=pathAt(P,s+dash);
+      const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+      // skip any sample that wrapped or cut a chord across a bend/loop
+      if(len<dash*0.6||len>dash*1.35)continue;
+      const geo=new THREE.PlaneGeometry(halfW*2,len);
+      geo.rotateX(-Math.PI/2);
       const m=new THREE.Matrix4();
       m.makeRotationY(Math.atan2(dx,dy));
-      m.setPosition((a.x+b.x)/2,0.9,(a.y+b.y)/2);
+      m.setPosition((a.x+b.x)/2,0,(a.y+b.y)/2);
       geo.applyMatrix4(m);
       geos.push(geo);
     }
   }
-  if(geos.length)scene.add(new THREE.Mesh(mergeGeos(geos),mat(n===0?0xffffff:(pal.curb||0xffffff))));
+  const g=mergeGeos(geos);if(!g)return;
+  const mesh=new THREE.Mesh(g,groundMat(n===0?0xffffff:(pal.curb||0xffffff),{depthWrite:false,factor:-2,units:-2}));
+  mesh.position.y=Y_MARK;mesh.renderOrder=5;scene.add(mesh);
 }
 function setLights(pal){
   scene.background=new THREE.Color(pal.sky);
@@ -752,25 +799,31 @@ function setLights(pal){
   renderer.setClearColor(pal.sky,1);
 }
 function skinCol(i){return hex(SKINS[P.skin][i===3?3:i]);}
+function holeMat(color){
+  return new THREE.MeshBasicMaterial({color,depthTest:true,depthWrite:true,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8});
+}
 function rebuildHoleVisual(){
   const g=group();
-  const dark=new THREE.Mesh(GEO.circle,new THREE.MeshBasicMaterial({color:skinCol(0)}));
-  dark.rotation.x=-Math.PI/2;dark.position.y=0.16;g.add(dark);
-  const inner=new THREE.Mesh(GEO.circle,new THREE.MeshBasicMaterial({color:hex(SKINS[P.skin][3])}));
-  inner.rotation.x=-Math.PI/2;inner.position.y=0.2;g.add(inner);
-  const spin=group();
+  // A slightly dish-shaped well that sits above every ground layer (roads, marks, spots).
+  const dark=new THREE.Mesh(GEO.circle,holeMat(skinCol(0)));
+  dark.rotation.x=-Math.PI/2;dark.position.y=0;dark.renderOrder=20;g.add(dark);
+  const inner=new THREE.Mesh(GEO.circle,holeMat(hex(SKINS[P.skin][3])));
+  inner.rotation.x=-Math.PI/2;inner.position.y=0.06;inner.renderOrder=21;g.add(inner);
+  const spin=group();spin.renderOrder=22;
   const mk=hex(SKINS[P.skin][1]),body=hex(SKINS[P.skin][0]),tag=SKINS[P.skin][4];
   for(let i=0;i<14;i++){
-    const a=i*TAU/14,m=box(0.18,0.06,0.42,body);
-    m.position.set(Math.cos(a)*1.08,0.28,Math.sin(a)*1.08);
-    m.rotation.y=-a;spin.add(m);
+    const a=i*TAU/14,m=box(0.18,0.1,0.42,body);
+    m.position.set(Math.cos(a)*1.08,0.12,Math.sin(a)*1.08);
+    m.rotation.y=-a;m.renderOrder=22;spin.add(m);
   }
-  const lip=new THREE.Mesh(new THREE.TorusGeometry(1.12,0.08,8,28),mat(mk));
-  lip.rotation.x=Math.PI/2;lip.position.y=0.22;spin.add(lip);
-  if(tag==='g'){for(let i=0;i<7;i++){const a=i*TAU/7+.2,s=mesh(new THREE.OctahedronGeometry(0.08),0xffd84a);s.position.set(Math.cos(a)*1.08,0.35,Math.sin(a)*1.08);spin.add(s);}}
-  if(tag==='b'||tag==='a'){for(let i=0;i<(tag==='b'?10:8);i++){const a=i*TAU/(tag==='b'?10:8)+.2,s=mesh(GEO.sph,0xffffff);s.scale.setScalar(0.05);s.position.set(Math.cos(a)*1.08,0.35,Math.sin(a)*1.08);spin.add(s);}}
-  if(tag==='c'){const cols=[0xff6b6b,0xffd84a,0x7ee07a,0x4a90e2,0xff9bd2,0xa78bfa];for(let i=0;i<12;i++){const a=i*TAU/12,s=mesh(GEO.sph,cols[i%6]);s.scale.setScalar(0.06);s.position.set(Math.cos(a)*1.08,0.35,Math.sin(a)*1.08);spin.add(s);}}
+  const lipMat=new THREE.MeshLambertMaterial({color:mk,depthTest:true,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8});
+  const lip=new THREE.Mesh(new THREE.TorusGeometry(1.12,0.1,8,28),lipMat);
+  lip.rotation.x=Math.PI/2;lip.position.y=0.1;lip.renderOrder=22;spin.add(lip);
+  if(tag==='g'){for(let i=0;i<7;i++){const a=i*TAU/7+.2,s=mesh(new THREE.OctahedronGeometry(0.08),0xffd84a);s.position.set(Math.cos(a)*1.08,0.2,Math.sin(a)*1.08);s.renderOrder=22;spin.add(s);}}
+  if(tag==='b'||tag==='a'){for(let i=0;i<(tag==='b'?10:8);i++){const a=i*TAU/(tag==='b'?10:8)+.2,s=mesh(GEO.sph,0xffffff);s.scale.setScalar(0.05);s.position.set(Math.cos(a)*1.08,0.2,Math.sin(a)*1.08);s.renderOrder=22;spin.add(s);}}
+  if(tag==='c'){const cols=[0xff6b6b,0xffd84a,0x7ee07a,0x4a90e2,0xff9bd2,0xa78bfa];for(let i=0;i<12;i++){const a=i*TAU/12,s=mesh(GEO.sph,cols[i%6]);s.scale.setScalar(0.06);s.position.set(Math.cos(a)*1.08,0.2,Math.sin(a)*1.08);s.renderOrder=22;spin.add(s);}}
   g.add(spin);
+  g.renderOrder=20;
   scene.add(g);
   holeMesh=g;rimSpin=spin;holeDark=dark;holeInnerM=inner;
   updateHoleVisual();
@@ -778,13 +831,16 @@ function rebuildHoleVisual(){
 function updateHoleVisual(){
   if(!holeMesh)return;
   const rad=Math.max(8,hole_.r);
-  holeMesh.position.set(hole_.x,0,hole_.y);
+  // Always above roads (Y_ROAD=0.22), marks (0.32) and any leftover ground decals.
+  holeMesh.position.set(hole_.x,Y_HOLE,hole_.y);
   holeDark.scale.set(rad,rad,1);
   holeInnerM.scale.set(rad*0.72,rad*0.72,1);
   rimSpin.scale.set(rad,1,rad);
   rimSpin.rotation.y=-L.t*SPIN;
 }
+let camLock=0;
 function updateCamera(){
+  if(camLock)return;
   const hx=hole_.x,hz=hole_.y,rad=hole_.r;
   camera.position.set(hx+40,390+rad*0.7,hz+540+rad*1.4);
   camera.lookAt(_look.set(hx,12,hz-20));
@@ -797,8 +853,8 @@ function clearWorld(){
 function worldSetup(n){
   const pal=PAL[n];
   setLights(pal);addGround(pal);
-  if(n===0){for(const P of PATHS){addMergedPath(P,132,pal.curb,0.2);addMergedPath(P,108,pal.road,0.45);}}
-  else{for(const P of PATHS)addMergedPath(P,P.w||90,pal.road,0.4);}
+  if(n===0){addPathLayer(PATHS,132,pal.curb,Y_CURB,2);addPathLayer(PATHS,108,pal.road,Y_ROAD,3);}
+  else{addPathLayer(PATHS,P=>P.w||90,pal.road,Y_ROAD,3);}
   addRoadMarks(n,pal);
   rebuildHoleVisual();
   boxes.push([hole_.x-hole_.r-24,hole_.y-hole_.r-24,hole_.x+hole_.r+24,hole_.y+hole_.r+24]);
@@ -1374,7 +1430,7 @@ function summaryLevel(){
 
 resize();if(!resumeRun())state='map';dirty=1;requestAnimationFrame(frame);
 
-window.__mh={get bubbles(){let n=0;for(const b of BB)n+=b.on;return n;},get sprinkles(){let n=0;for(const b of SKR)n+=b.on;return n;},get flakes(){let n=0;for(const b of SNW)n+=b.on;return n;},set speed(v){TS=v;},get trans(){return trans;},MP:MP,E:E,get NE(){return NE;},hole:hole_,L:L,P:P,PERF:PERF,get state(){return state;},NLEV:10,worldOf,get PATHS(){return PATHS;},get JUNCTS(){return JUNCTS;},onRoad,juncPhase,ahead,start:(n,seed)=>startLevel(n,seed),save:saveRun,summary:summaryLevel,
+window.__mh={draw(){renderer.render(scene,camera);},setCam(x,z,h,dist){camLock=1;const H=h==null?220:h,D=dist==null?260:dist;camera.position.set(x+10,H,z+D);camera.lookAt(_look.set(x,Y_HOLE,z));renderer.render(scene,camera);},freeCam(){camLock=0;updateCamera();renderer.render(scene,camera);},placeHole(x,z){hole_.x=x;hole_.y=z;updateHoleVisual();if(!camLock)updateCamera();syncMeshes();},get bubbles(){let n=0;for(const b of BB)n+=b.on;return n;},get sprinkles(){let n=0;for(const b of SKR)n+=b.on;return n;},get flakes(){let n=0;for(const b of SNW)n+=b.on;return n;},set speed(v){TS=v;},get trans(){return trans;},MP:MP,E:E,get NE(){return NE;},hole:hole_,L:L,P:P,PERF:PERF,get state(){return state;},NLEV:10,worldOf,get PATHS(){return PATHS;},get JUNCTS(){return JUNCTS;},onRoad,juncPhase,ahead,start:(n,seed)=>startLevel(n,seed),save:saveRun,summary:summaryLevel,
  sig(){let o='';for(let i=0;i<NE;i++){const e=E[i];if(e.mv==1)o+=e.kind+',m1,'+((e.ps||0)|0)+','+(e.y|0)+','+(e.rare||0)+';';else if(e.mv==3)o+=e.kind+',m3,'+(e.x|0)+','+(e.y|0)+','+(e.rare||0)+';';else o+=e.kind+','+(e.x|0)+','+(e.y|0)+','+(e.rare||0)+';';}return o;},
  tick(n){for(let i=0;i<n;i++)step(STEP);syncMeshes();},finish(){if(L.left<=0&&!L.done)win();},
  clear(remain=0){hole_.r=hole_.rt;let g2=0;while(L.left>remain&&g2++<500){const r=hole_.rt;hole_.r=r;let best=null,bs=1e9,bd=1e9;for(let i=0;i<NE;i++){const e=E[i];if(!e.alive||e.fall||e.s>=r*.95)continue;const d=(e.x-hole_.x)**2+(e.y-hole_.y)**2;if(e.s<bs||(e.s===bs&&d<bd)){best=e;bs=e.s;bd=d;}}if(!best)break;hole_.x=best.x;hole_.y=best.y;swallow(best);}syncMeshes();updateHoleVisual();return {left:L.left,r:+hole_.rt.toFixed(1),stuck:L.left>0,maxR:190};}};
