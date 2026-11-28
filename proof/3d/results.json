@@ -1,0 +1,573 @@
+{
+  "levels": {
+    "7": [
+      {
+        "n": 0,
+        "name": "Town",
+        "NE": 94,
+        "landmarks": 11,
+        "maxS": 60,
+        "tg": 78,
+        "roam": 31,
+        "path": 8,
+        "lights": 8,
+        "r0": 30,
+        "finalR": 94.1,
+        "cleared": true
+      },
+      {
+        "n": 1,
+        "name": "Space",
+        "NE": 94,
+        "landmarks": 10,
+        "maxS": 54,
+        "tg": 71,
+        "roam": 39,
+        "path": 3,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 75,
+        "cleared": true
+      },
+      {
+        "n": 2,
+        "name": "Magical",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 61,
+        "tg": 79,
+        "roam": 22,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 86,
+        "cleared": true
+      },
+      {
+        "n": 3,
+        "name": "Undersea",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 52,
+        "tg": 69,
+        "roam": 27,
+        "path": 1,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 73.4,
+        "cleared": true
+      },
+      {
+        "n": 4,
+        "name": "Dinosaur Land",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 69,
+        "tg": 87,
+        "roam": 53,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 96.4,
+        "cleared": true
+      },
+      {
+        "n": 5,
+        "name": "Sweet Shop",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 50,
+        "tg": 67,
+        "roam": 37,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 69.7,
+        "cleared": true
+      },
+      {
+        "n": 6,
+        "name": "Jungle",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 48,
+        "tg": 65,
+        "roam": 11,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 69,
+        "cleared": true
+      },
+      {
+        "n": 7,
+        "name": "North Pole",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 83,
+        "tg": 102,
+        "roam": 30,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 122.5,
+        "cleared": true
+      },
+      {
+        "n": 8,
+        "name": "Farmyard",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 60,
+        "tg": 78,
+        "roam": 51,
+        "path": 3,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 85,
+        "cleared": true
+      },
+      {
+        "n": 9,
+        "name": "Fairground",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 84,
+        "tg": 103,
+        "roam": 78,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 119.9,
+        "cleared": true
+      }
+    ],
+    "99": [
+      {
+        "n": 0,
+        "name": "Town",
+        "NE": 94,
+        "landmarks": 11,
+        "maxS": 60,
+        "tg": 78,
+        "roam": 19,
+        "path": 8,
+        "lights": 8,
+        "r0": 30,
+        "finalR": 94,
+        "cleared": true
+      },
+      {
+        "n": 1,
+        "name": "Space",
+        "NE": 94,
+        "landmarks": 10,
+        "maxS": 54,
+        "tg": 71,
+        "roam": 41,
+        "path": 3,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 74.9,
+        "cleared": true
+      },
+      {
+        "n": 2,
+        "name": "Magical",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 61,
+        "tg": 79,
+        "roam": 24,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 86.1,
+        "cleared": true
+      },
+      {
+        "n": 3,
+        "name": "Undersea",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 52,
+        "tg": 69,
+        "roam": 33,
+        "path": 1,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 73.4,
+        "cleared": true
+      },
+      {
+        "n": 4,
+        "name": "Dinosaur Land",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 69,
+        "tg": 87,
+        "roam": 47,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 96.3,
+        "cleared": true
+      },
+      {
+        "n": 5,
+        "name": "Sweet Shop",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 50,
+        "tg": 67,
+        "roam": 25,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 69.7,
+        "cleared": true
+      },
+      {
+        "n": 6,
+        "name": "Jungle",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 48,
+        "tg": 65,
+        "roam": 11,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 69,
+        "cleared": true
+      },
+      {
+        "n": 7,
+        "name": "North Pole",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 83,
+        "tg": 102,
+        "roam": 28,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 122.5,
+        "cleared": true
+      },
+      {
+        "n": 8,
+        "name": "Farmyard",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 60,
+        "tg": 78,
+        "roam": 47,
+        "path": 3,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 84.9,
+        "cleared": true
+      },
+      {
+        "n": 9,
+        "name": "Fairground",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 84,
+        "tg": 103,
+        "roam": 78,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 119.9,
+        "cleared": true
+      }
+    ],
+    "4242": [
+      {
+        "n": 0,
+        "name": "Town",
+        "NE": 94,
+        "landmarks": 11,
+        "maxS": 60,
+        "tg": 78,
+        "roam": 23,
+        "path": 8,
+        "lights": 8,
+        "r0": 30,
+        "finalR": 94.2,
+        "cleared": true
+      },
+      {
+        "n": 1,
+        "name": "Space",
+        "NE": 94,
+        "landmarks": 10,
+        "maxS": 54,
+        "tg": 71,
+        "roam": 45,
+        "path": 3,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 75,
+        "cleared": true
+      },
+      {
+        "n": 2,
+        "name": "Magical",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 61,
+        "tg": 79,
+        "roam": 18,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 85.8,
+        "cleared": true
+      },
+      {
+        "n": 3,
+        "name": "Undersea",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 52,
+        "tg": 69,
+        "roam": 24,
+        "path": 1,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 73.4,
+        "cleared": true
+      },
+      {
+        "n": 4,
+        "name": "Dinosaur Land",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 69,
+        "tg": 87,
+        "roam": 49,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 96.4,
+        "cleared": true
+      },
+      {
+        "n": 5,
+        "name": "Sweet Shop",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 50,
+        "tg": 67,
+        "roam": 21,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 69.7,
+        "cleared": true
+      },
+      {
+        "n": 6,
+        "name": "Jungle",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 48,
+        "tg": 65,
+        "roam": 11,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 68.4,
+        "cleared": true
+      },
+      {
+        "n": 7,
+        "name": "North Pole",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 83,
+        "tg": 102,
+        "roam": 27,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 122.6,
+        "cleared": true
+      },
+      {
+        "n": 8,
+        "name": "Farmyard",
+        "NE": 94,
+        "landmarks": 8,
+        "maxS": 60,
+        "tg": 78,
+        "roam": 47,
+        "path": 3,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 84.9,
+        "cleared": true
+      },
+      {
+        "n": 9,
+        "name": "Fairground",
+        "NE": 94,
+        "landmarks": 9,
+        "maxS": 84,
+        "tg": 103,
+        "roam": 78,
+        "path": 0,
+        "lights": 0,
+        "r0": 60,
+        "finalR": 119.9,
+        "cleared": true
+      }
+    ]
+  },
+  "errors": [],
+  "resume": {
+    "before": {
+      "left": 86,
+      "n": 2,
+      "seed": 4242,
+      "keys": [
+        "mollyHole3d1Run",
+        "mollyHole3d1"
+      ]
+    },
+    "after": {
+      "state": "pause",
+      "left": 86,
+      "n": 2,
+      "seed": 4242,
+      "keys": [
+        "mollyHole3d1Run",
+        "mollyHole3d1"
+      ]
+    }
+  },
+  "sizes": {
+    "1024x768": {
+      "frames": 12,
+      "dtP50": 100,
+      "dtP99": 233.3,
+      "dtMax": 233.3,
+      "over20ms": 11,
+      "cpuP50": 1.9,
+      "cpuP99": 11,
+      "cpuMax": 11,
+      "note": "headless software WebGL; not an iPad figure"
+    },
+    "1080x810": {
+      "frames": 11,
+      "dtP50": 116.7,
+      "dtP99": 266.6,
+      "dtMax": 266.6,
+      "over20ms": 11,
+      "cpuP50": 1.3,
+      "cpuP99": 2.6,
+      "cpuMax": 2.6,
+      "note": "headless software WebGL; not an iPad figure"
+    },
+    "1180x820": {
+      "frames": 10,
+      "dtP50": 133.4,
+      "dtP99": 350,
+      "dtMax": 350,
+      "over20ms": 10,
+      "cpuP50": 1.3,
+      "cpuP99": 2.8,
+      "cpuMax": 2.8,
+      "note": "headless software WebGL; not an iPad figure"
+    },
+    "820x1180": {
+      "frames": 12,
+      "dtP50": 116.6,
+      "dtP99": 333.4,
+      "dtMax": 333.4,
+      "over20ms": 12,
+      "cpuP50": 1.2,
+      "cpuP99": 3.8,
+      "cpuMax": 3.8,
+      "note": "headless software WebGL; not an iPad figure"
+    },
+    "1366x1024": {
+      "frames": 8,
+      "dtP50": 166.6,
+      "dtP99": 1433.3,
+      "dtMax": 1433.3,
+      "over20ms": 8,
+      "cpuP50": 1.4,
+      "cpuP99": 2.4,
+      "cpuMax": 2.4,
+      "note": "headless software WebGL; not an iPad figure"
+    },
+    "1024x1366": {
+      "frames": 9,
+      "dtP50": 150,
+      "dtP99": 350.1,
+      "dtMax": 350.1,
+      "over20ms": 9,
+      "cpuP50": 1.2,
+      "cpuP99": 2.1,
+      "cpuMax": 2.1,
+      "note": "headless software WebGL; not an iPad figure"
+    }
+  },
+  "timing": {
+    "1180x820-L1": {
+      "frames": 17,
+      "dtP50": 116.7,
+      "dtP99": 866.6,
+      "dtMax": 866.6,
+      "over20ms": 17,
+      "cpuP50": 1.4,
+      "cpuP99": 4.7,
+      "cpuMax": 4.7,
+      "note": "headless software WebGL; not an iPad figure"
+    },
+    "1180x820-L10": {
+      "frames": 18,
+      "dtP50": 116.6,
+      "dtP99": 200,
+      "dtMax": 200,
+      "over20ms": 18,
+      "cpuP50": 1.3,
+      "cpuP99": 5.1,
+      "cpuMax": 5.1,
+      "note": "headless software WebGL; not an iPad figure"
+    }
+  },
+  "map": {
+    "stops": 10,
+    "shot": "map-10.png"
+  },
+  "isolation": {
+    "all": [
+      "mollyHole3d1Run",
+      "mollyHole3d1"
+    ],
+    "has2d": false,
+    "has3d": true
+  },
+  "root": {
+    "ok": true,
+    "nlev": 10,
+    "NE": 120,
+    "state": "play",
+    "title": "Molly Hole",
+    "keys": [
+      "mollyHoleFresh1",
+      "mollyHoleFresh1Run"
+    ]
+  },
+  "sw": {
+    "rootHasSkip": true,
+    "rootCache": "molly-hole-fresh-v12b",
+    "rootPreserves3dCache": true,
+    "d3Cache": "molly-hole-3d-v1"
+  }
+}
