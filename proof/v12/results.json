@@ -1143,5 +1143,25 @@
         102
       ]
     }
-  ]
+  ],
+  "liveOffline": {
+    "url": "https://stubbsd.github.io/molly-hole-fresh/",
+    "cache": "molly-hole-fresh-v12",
+    "viewport": "1180x820",
+    "offlineReload": "map",
+    "nlev": 10,
+    "mapStops": 10,
+    "play": {
+      "s": "play",
+      "r": 31,
+      "coins": 2,
+      "t": 3.66,
+      "NE": 120,
+      "n": 0,
+      "w": 0,
+      "maxS": 113,
+      "starsLen": 10
+    },
+    "shot": "proof/v12/live-offline-1180x820.png"
+  }
 }
