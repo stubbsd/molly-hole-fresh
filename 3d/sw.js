@@ -1,4 +1,4 @@
-const CACHE='molly-hole-3d-v3';
+const CACHE='molly-hole-3d-v4';
 const FILES=['./','index.html','game.js','manifest.webmanifest','vendor/three.min.js','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf('molly-hole-3d')===0&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

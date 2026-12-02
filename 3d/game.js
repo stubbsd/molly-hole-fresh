@@ -742,16 +742,25 @@ function makeRibbonGeo(rawPts,width,loop){
 function discGeo(x,z,rad,seg){
   const g=new THREE.CircleGeometry(rad,seg||20);g.rotateX(-Math.PI/2);g.translate(x,0,z);return g;
 }
+function sampleCenterline(P,spacing){
+  const step=spacing||6,n=Math.max(2,Math.ceil(P.len/step)),pts=[];
+  // Even arc-length samples along the baked (already-bezier) path. Gameplay still uses PATHS as-is.
+  if(P.loop){for(let i=0;i<n;i++){const q=pathAt(P,(i/n)*P.len);pts.push([q.x,q.y]);}return pts;}
+  for(let i=0;i<n;i++){const q=pathAt(P,(i/n)*P.len);pts.push([q.x,q.y]);}
+  const end=P.pts[P.pts.length-1];
+  if(Math.hypot(pts[pts.length-1][0]-end[0],pts[pts.length-1][1]-end[1])>1)pts.push([end[0],end[1]]);
+  return pts;
+}
 function addPathLayer(paths,widthOrFn,col,y,order){
   const geos=[];let maxW=0;
   for(const P of paths){
     const w=typeof widthOrFn==='number'?widthOrFn:(typeof widthOrFn==='function'?widthOrFn(P):P.w||90);if(w>maxW)maxW=w;
-    const pts=cleanPts(P.pts,P.loop);
+    const pts=sampleCenterline(P,6);
     const g=makeRibbonGeo(pts,w,P.loop);if(g)geos.push(g);
-    // Round joins and end caps: a disc at every vertex keeps width constant and kills miter spikes.
-    for(const pt of pts)geos.push(discGeo(pt[0],pt[1],w/2,18));
+    // Caps only at open ends — no per-vertex discs (those doubled the edge and looked jagged).
+    if(!P.loop&&pts.length){const a=pts[0],b=pts[pts.length-1];geos.push(discGeo(a[0],a[1],w/2,32));geos.push(discGeo(b[0],b[1],w/2,32));}
   }
-  for(const J of JUNCTS)geos.push(discGeo(J.x,J.y,maxW*0.72,24));
+  for(const J of JUNCTS)geos.push(discGeo(J.x,J.y,maxW*0.58,32));
   const geo=mergeGeos(geos);if(!geo)return;
   const mesh=new THREE.Mesh(geo,groundMat(col,{factor:-1,units:-1}));
   mesh.position.y=y;mesh.renderOrder=order;mesh.receiveShadow=false;scene.add(mesh);
