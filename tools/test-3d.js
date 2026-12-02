@@ -193,7 +193,7 @@ async function stats(pg){return pg.evaluate(()=>{const P=__mh.PERF,n=Math.min(P.
  if(!res.sw.rootHasSkip)res.errors.push('root sw.js does not skip /3d/');
  if(!res.sw.rootPreserves3dCache)res.errors.push('root sw activate may delete 3D cache');
  const d3=await rg.evaluate(async()=>fetch('3d/index.html',{cache:'no-cache'}).then(r=>r.text()));
- if(d3.indexOf('Molly Hole 3D')===-1)res.errors.push('root origin did not serve 3d/index.html');
+ if(d3.indexOf('Black Hole 3D')===-1)res.errors.push('root origin did not serve 3d/index.html');
  // confirm 3d sw
  const sw3=await rg.evaluate(async()=>fetch('3d/sw.js',{cache:'no-cache'}).then(r=>r.text()));
  res.sw.d3Cache=(sw3.match(/CACHE='([^']+)'/)||[])[1];

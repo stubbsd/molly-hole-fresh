@@ -1283,7 +1283,7 @@ function coinPill(){R(uix,20,18,170,60,'#fff',30,4);coin(uix,55,48,16);T(uix,''+
 function nextLevel(){for(let i=0;i<10;i++)if(!P.stars[i])return i;return -1;}
 function dashM(x,pts){x.setLineDash([2,18]);x.lineWidth=9;x.strokeStyle='#fff';x.lineJoin='round';x.lineCap='round';x.beginPath();pts.forEach((pt,i)=>i?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1]));x.stroke();x.setLineDash([]);x.lineCap='round';}
 
-function renderMap(){bg('#7fd0f0');const x=uix;
+function renderMap(){bg('#7fd0f0');const x=uix;T(x,'Black Hole 3D',512,48,36,'#fff');
  for(let w=0;w<4;w++){const[a,b,wid,h]=pan(w,0);R(x,a,b+12,wid,h-14,WLIP[w],36,4);R(x,a,b,wid,h-14,WCOL[w],36,4);T(x,WN[w],a+wid/2,b+22,18,labelCol(w));}
  for(let i=0;i<6;i++){const[a,b,wid,h]=pan(i,1),w=4+i;R(x,a,b+12,wid,h-14,WLIP[w],28,4);R(x,a,b,wid,h-14,WCOL[w],28,4);T(x,WN[w],a+wid/2,b+20,13,labelCol(w));}
  dashM(x,MP.slice(0,4));
