@@ -743,7 +743,7 @@ function discGeo(x,z,rad,seg){
   const g=new THREE.CircleGeometry(rad,seg||20);g.rotateX(-Math.PI/2);g.translate(x,0,z);return g;
 }
 function sampleCenterline(P,spacing){
-  const step=spacing||6,n=Math.max(2,Math.ceil(P.len/step)),pts=[];
+  const step=spacing||4,n=Math.max(2,Math.ceil(P.len/step)),pts=[];
   // Even arc-length samples along the baked (already-bezier) path. Gameplay still uses PATHS as-is.
   if(P.loop){for(let i=0;i<n;i++){const q=pathAt(P,(i/n)*P.len);pts.push([q.x,q.y]);}return pts;}
   for(let i=0;i<n;i++){const q=pathAt(P,(i/n)*P.len);pts.push([q.x,q.y]);}
@@ -751,16 +751,118 @@ function sampleCenterline(P,spacing){
   if(Math.hypot(pts[pts.length-1][0]-end[0],pts[pts.length-1][1]-end[1])>1)pts.push([end[0],end[1]]);
   return pts;
 }
+function angWrap(d){while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return d;}
+function pushYUp(arr,ax,az,bx,bz,cx,cz){
+  const ny=(bz-az)*(cx-ax)-(bx-ax)*(cz-az);
+  if(ny<0){const tx=bx,tz=bz;bx=cx;bz=cz;cx=tx;cz=tz;}
+  arr.push(ax,0,az,bx,0,bz,cx,0,cz);
+}
+function trisToGeo(tris){
+  if(!tris.length)return null;
+  const pos=new Float32Array(tris);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.computeVertexNormals();return geo;
+}
+// Round visual-centerline elbows. Gentle curves use local samples; sharp corners
+// extend along nearly-straight arms so the radius is not capped by the 4-unit spacing.
+function extendStraight(pts,loop,i0,dir,heading,maxD){
+  const n=pts.length;let acc=0,prev=pts[(i0+n)%n],idx=i0,hx=Math.cos(heading),hz=Math.sin(heading);
+  for(let k=0;k<n-1;k++){
+    let j=idx+dir;
+    if(loop)j=(j+n)%n;
+    else if(j<0||j>=n)break;
+    const cur=pts[j],seg=Math.hypot(cur[0]-prev[0],cur[1]-prev[1])||1;
+    const ux=(cur[0]-prev[0])/seg,uz=(cur[1]-prev[1])/seg;
+    if(ux*hx+uz*hz<0.94&&acc>8)break;
+    acc+=seg;prev=cur;idx=j;
+    if(acc>=maxD)break;
+    if(loop&&j===i0)break;
+  }
+  return {p:prev,acc,idx};
+}
+function chaikin(pts,loop,iters){
+  let p=pts;
+  for(let k=0;k<(iters||2);k++){
+    const n=p.length;if(n<3)break;
+    const out=[],segs=loop?n:n-1;
+    if(!loop)out.push(p[0]);
+    for(let i=0;i<segs;i++){
+      const a=p[i],b=p[(i+1)%n];
+      if(loop||i>0)out.push([a[0]*0.75+b[0]*0.25,a[1]*0.75+b[1]*0.25]);
+      if(loop||i<segs-1)out.push([a[0]*0.25+b[0]*0.75,a[1]*0.25+b[1]*0.75]);
+    }
+    if(!loop)out.push(p[n-1]);
+    p=out;
+  }
+  return p;
+}
+function softenCenterline(raw,loop,minR){
+  const pts=cleanPts(raw,loop);if(pts.length<3||!minR)return pts;
+  const n=pts.length,out=[],used=new Uint8Array(n),at=i=>pts[(i+n)%n];
+  if(!loop)out.push(pts[0]);
+  const start=loop?0:1,end=loop?n:n-1;
+  for(let ii=start;ii<end;ii++){
+    if(used[ii])continue;
+    const A0=at(ii-1),B=pts[ii],C0=at(ii+1);
+    const lab0=Math.hypot(B[0]-A0[0],B[1]-A0[1])||1,lbc0=Math.hypot(C0[0]-B[0],C0[1]-B[1])||1;
+    const a1=Math.atan2(B[1]-A0[1],B[0]-A0[0]),a2=Math.atan2(C0[1]-B[1],C0[0]-B[0]);
+    const turn=angWrap(a2-a1),phi=Math.abs(turn);
+    if(phi<0.20){out.push(B);continue;}
+    let A=A0,C=C0,lab=lab0,lbc=lbc0,accB=lab0,accF=lbc0;
+    if(phi>0.35){
+      const back=extendStraight(pts,loop,ii,-1,a1+Math.PI,Math.max(120,minR*1.4));
+      const fwd=extendStraight(pts,loop,ii,1,a2,Math.max(120,minR*1.4));
+      if(back.acc>accB){A=back.p;accB=back.acc;lab=Math.hypot(B[0]-A[0],B[1]-A[1])||1;}
+      if(fwd.acc>accF){C=fwd.p;accF=fwd.acc;lbc=Math.hypot(C[0]-B[0],C[1]-B[1])||1;}
+    }
+    const tph=Math.tan(phi/2);if(tph<1e-4){out.push(B);continue;}
+    let R=minR,maxR=Math.min(accB,accF)*0.45/tph;if(R>maxR)R=maxR;
+    if(R<10){out.push(B);continue;}
+    const tlen=R*tph;
+    const ux1=(B[0]-A[0])/lab,uy1=(B[1]-A[1])/lab,ux2=(C[0]-B[0])/lbc,uy2=(C[1]-B[1])/lbc;
+    const T1=[B[0]-ux1*tlen,B[1]-uy1*tlen],T2=[B[0]+ux2*tlen,B[1]+uy2*tlen];
+    const sign=turn>0?1:-1,Fx=T1[0]-uy1*R*sign,Fz=T1[1]+ux1*R*sign;
+    if(R>=22){
+      while(out.length>(loop?0:1)){
+        const p=out[out.length-1],along=(p[0]-T1[0])*ux1+(p[1]-T1[1])*uy1;
+        if(along<=1)break;
+        out.pop();
+      }
+    }
+    out.push(T1);
+    let aStart=Math.atan2(T1[1]-Fz,T1[0]-Fx),aEnd=Math.atan2(T2[1]-Fz,T2[0]-Fx),span=aEnd-aStart;
+    if(sign>0){if(span<0)span+=TAU;}else{if(span>0)span-=TAU;}
+    const steps=Math.max(10,Math.ceil(Math.abs(span)/(Math.PI/42)));
+    for(let k=1;k<steps;k++){const a=aStart+span*k/steps;out.push([Fx+Math.cos(a)*R,Fz+Math.sin(a)*R]);}
+    out.push(T2);
+    if(R>=22){
+      for(let step=1;step<n;step++){
+        const jj=loop?((ii+step)%n):(ii+step);
+        if(!loop&&jj>=end)break;
+        if(loop&&step>1&&jj===start)break;
+        const along=(pts[jj][0]-T2[0])*ux2+(pts[jj][1]-T2[1])*uy2;
+        if(along>=0)break;
+        used[jj]=1;
+      }
+    }
+  }
+  if(!loop)out.push(pts[pts.length-1]);
+  return cleanPts(out,loop);
+}
+function pathWidth(P,widthOrFn){
+  return typeof widthOrFn==='number'?widthOrFn:(typeof widthOrFn==='function'?widthOrFn(P):P.w||90);
+}
 function addPathLayer(paths,widthOrFn,col,y,order){
   const geos=[];let maxW=0;
   for(const P of paths){
-    const w=typeof widthOrFn==='number'?widthOrFn:(typeof widthOrFn==='function'?widthOrFn(P):P.w||90);if(w>maxW)maxW=w;
-    const pts=sampleCenterline(P,6);
+    const w=pathWidth(P,widthOrFn);if(w>maxW)maxW=w;
+    // Visual centerline only: generous corner arcs plus Chaikin, then a dense ribbon. Cars still follow PATHS.
+    const pts=chaikin(softenCenterline(sampleCenterline(P,4),P.loop,(P.w||w)*1.4),P.loop,2);
     const g=makeRibbonGeo(pts,w,P.loop);if(g)geos.push(g);
-    // Caps only at open ends — no per-vertex discs (those doubled the edge and looked jagged).
     if(!P.loop&&pts.length){const a=pts[0],b=pts[pts.length-1];geos.push(discGeo(a[0],a[1],w/2,32));geos.push(discGeo(b[0],b[1],w/2,32));}
   }
-  for(const J of JUNCTS)geos.push(discGeo(J.x,J.y,maxW*0.58,32));
+  for(const J of JUNCTS){
+    geos.push(discGeo(J.x,J.y,maxW/2,32));
+  }
   const geo=mergeGeos(geos);if(!geo)return;
   const mesh=new THREE.Mesh(geo,groundMat(col,{factor:-1,units:-1}));
   mesh.position.y=y;mesh.renderOrder=order;mesh.receiveShadow=false;scene.add(mesh);
@@ -777,7 +879,7 @@ function addGround(pal){
 function addRoadMarks(n,pal){
   if(!PATHS.length)return;
   const geos=[];
-  const step=n===0?70:46,dash=n===0?36:12,halfW=n===0?3:2.5,skip=n===0?70:50;
+  const step=n===0?70:46,dash=n===0?36:12,halfW=n===0?3:2.5,skip=n===0?110:90;
   for(const P of PATHS){
     for(let s=8;s+dash<P.len-8;s+=step){
       const a=pathAt(P,s);if(nearJunc(a.x,a.y,skip))continue;
